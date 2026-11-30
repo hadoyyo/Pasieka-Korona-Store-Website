@@ -141,6 +141,30 @@
                 background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
             }
 
+            .product-card .card-body {
+                position: relative;
+                z-index: 1;
+                background-color: var(--bs-card-bg, #fff);
+                padding-bottom: 0.75rem !important;
+            }
+
+            .product-card .card-body:has(.season-label) {
+                padding-top: 0.8rem !important;
+            }
+
+            .product-card .card-body .fw-bolder {
+                align-items: flex-start;
+            }
+
+            .season-label {
+                font-size: 0.8rem;
+                font-weight: 500;
+                line-height: 1.1;
+                letter-spacing: 0.03em;
+                color: #9a5b00;
+                margin-bottom: 0.25rem;
+            }
+
         </style>
     </head>
     <body>
@@ -214,16 +238,62 @@
                 </div>
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center" id="productsContainer">
                     <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód leśny mały" data-article-price="25" data-article-weight="450 g" data-article-description="Wyjątkowy miód leśny pozyskiwany z nektaru kwiatów kruszyny, dzikiej maliny oraz akacji o zbalansowanym, niezwykle łagodnym smaku. W zapachu da się wyczuć charakterystyczną nutę leśną. Skutecznie wzmacnia odporność, korzystnie wpływa na układ pokarmowy, a dzięki obecności nektaru malinowego szczególnie polecany jest w walce z przeziębieniami oraz jako ratunek w stanach silnego przemęczenia." data-article-image="images/mini-products/lesny-m-min.webp">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód z maliną" data-article-price="30" data-article-weight="400 g" data-article-description="Wyjątkowe połączenie delikatnego, kremowanego miodu z naturalnym smakiem i aromatem dojrzałych malin. Słodycz doskonale równoważy lekko kwaskowa, owocowa nuta, nadając całości wyrazisty charakter. Świetnie sprawdza się jako dodatek do pieczywa, naleśników, owsianki, deserów oraz herbaty." data-article-ingredients="miód nektarowy wielokwiatowy (98%), malina liofilizowana (2%)" data-article-image="images/mini-products/malina-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <div class="badge bg-primary text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Nowość!</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/malina-min.webp" alt="Miód z maliną" />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder"><span>Miód z <span class="text-nowrap">maliną <img src="images/raspberry-honey.webp" alt="" style="height: 1.2em; width: auto; vertical-align: -0.18em;"></span></span></h5>
+                                    <!-- Product price-->
+                                    30 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód z cytryną" data-article-price="30" data-article-weight="400 g" data-article-description="Miód kremowany z dodatkiem cytryny, który zachwyca intensywnie cytrynowym, odświeżającym smakiem oraz cytrusowym aromatem. Naturalna słodycz miodu doskonale łączy się z wyrazistą nutą cytryny, tworząc lekką i harmonijną kompozycję. Idealnie nadaje się do przygotowania domowej lemoniady, wypieku ciast i innych deserów, a także jako dodatek do herbaty czy pieczywa." data-article-ingredients="miód nektarowy wielokwiatowy (97%), cytryna liofilizowana (3%)" data-article-image="images/mini-products/cytryna-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-primary text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Nowość!</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/cytryna-min.webp" alt="Miód z cytryną" />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder"><span>Miód z <span class="text-nowrap">cytryną <img src="images/lemon-honey.webp" alt="" style="height: 1.2em; width: auto; vertical-align: -0.18em;"></span></span></h5>
+                                    <!-- Product price-->
+                                    30 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód leśny mały" data-article-price="25" data-article-weight="450 g" data-article-description="Wyjątkowy miód leśny pozyskiwany z nektaru kwiatów kruszyny, dzikiej maliny oraz akacji o zbalansowanym, niezwykle łagodnym smaku. W zapachu da się wyczuć charakterystyczną nutę leśną. Skutecznie wzmacnia odporność, korzystnie wpływa na układ pokarmowy, a dzięki obecności nektaru malinowego szczególnie polecany jest w walce z przeziębieniami oraz jako ratunek w stanach silnego przemęczenia." data-article-image="images/mini-products/lesny-m-min.webp">
+                        <div class="card h-100">
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/lesny-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód leśny mały</h5>
                                     <!-- Product price-->
@@ -240,14 +310,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód leśny" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Wyjątkowy miód leśny pozyskiwany z nektaru kwiatów kruszyny, dzikiej maliny oraz akacji o zbalansowanym, niezwykle łagodnym smaku. W zapachu da się wyczuć charakterystyczną nutę leśną. Skutecznie wzmacnia odporność, korzystnie wpływa na układ pokarmowy, a dzięki obecności nektaru malinowego szczególnie polecany jest w walce z przeziębieniami oraz jako ratunek w stanach silnego przemęczenia." data-article-image="images/mini-products/lesny-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
-                            <div class="badge bg-primary text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Nowość!</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/lesny-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód leśny</h5>
                                     <!-- Product price-->
@@ -264,13 +332,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód gryczany mały" data-article-price="25" data-article-weight="450 g" data-article-description="Charakterystyczny smak i zapach sprawiają, że jest to miód, który cieszy się ogromną popularnością. Z uwagi na swoje właściwości, jest chętnie wybierany przez osoby, które pragną naturalnie wzmocnić swoją odporność." data-article-image="images/mini-products/gryczany-m-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/gryczany-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód gryczany mały</h5>
                                     <!-- Product price-->
@@ -287,13 +354,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód gryczany" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Charakterystyczny smak i zapach sprawiają, że jest to miód, który cieszy się ogromną popularnością. Z uwagi na swoje właściwości, jest chętnie wybierany przez osoby, które pragną naturalnie wzmocnić swoją odporność." data-article-image="images/mini-products/gryczany-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/gryczany-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód gryczany</h5>
                                     <!-- Product price-->
@@ -310,13 +376,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nawłociowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Miód nawłociowy wykazuje silne działanie antybiotyczne, dzięki czemu wspiera odporność organizmu przez cały rok. Pomaga w walce z przeziębieniem i grypą, łagodząc dolegliwości takie jak kaszel czy chrypka. Często sięga się po niego zwłaszcza jesienią i zimą, kiedy wzrasta ryzyko infekcji." data-article-image="images/mini-products/nawlociowy-m-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/nawlociowy-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód nawłociowy mały</h5>
                                     <!-- Product price-->
@@ -333,13 +398,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nawłociowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Miód nawłociowy wykazuje silne działanie antybiotyczne, dzięki czemu wspiera odporność organizmu przez cały rok. Pomaga w walce z przeziębieniem i grypą, łagodząc dolegliwości takie jak kaszel czy chrypka. Często sięga się po niego zwłaszcza jesienią i zimą, kiedy wzrasta ryzyko infekcji." data-article-image="images/mini-products/nawlociowy-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/nawlociowy-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód nawłociowy</h5>
                                     <!-- Product price-->
@@ -356,13 +420,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód rzepakowy mały" data-article-price="20" data-article-weight="450 g" data-article-description="Po skrystalizowaniu jest biały lub kremowy, o konsystencji drobnoziarnistej. Jest on bogaty w bor, który wykorzystywany jest do budowy tkanki kostnej oraz prawidłowego funkcjonowania śledziony i tarczycy." data-article-image="images/mini-products/rzepakowy-m-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/rzepakowy-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód rzepakowy mały</h5>
                                     <!-- Product price-->
@@ -380,13 +443,13 @@
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód rzepakowy" data-article-price="30" data-article-weight="1,2 kg" data-article-description="Po skrystalizowaniu jest biały lub kremowy, o konsystencji drobnoziarnistej. Jest on bogaty w bor, który wykorzystywany jest do budowy tkanki kostnej oraz prawidłowego funkcjonowania śledziony i tarczycy." data-article-image="images/mini-products/rzepakowy-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <div class="badge bg-danger text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Promocja</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/rzepakowy-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód rzepakowy</h5>
                                     <!-- Product price-->
@@ -404,13 +467,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód lipowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Miód z nektaru kwiatu lipy o charakterystycznym piekącym smaku oraz silnym aromacie kwiatu lipy. Szczególnie polecany w czasie przeziębień oraz chorób górnych dróg oddechowych." data-article-image="images/mini-products/lipowy-p-m-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/lipowy-p-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód lipowy mały</h5>
                                     <!-- Product price-->
@@ -427,13 +489,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód lipowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Miód z nektaru kwiatu lipy o charakterystycznym piekącym smaku oraz silnym aromacie kwiatu lipy. Szczególnie polecany w czasie przeziębień oraz chorób górnych dróg oddechowych." data-article-image="images/mini-products/lipowy-p-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/lipowy-p-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód lipowy</h5>
                                     <!-- Product price-->
@@ -450,13 +511,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód wielokwiatowy wczesny mały" data-article-price="20" data-article-weight="450 g" data-article-description="Powstaje z nektaru i pyłku pozyskiwanego z pierwszych wiosennych roślin, takich jak mniszek lekarski, rzepak czy kwitnące drzewa owocowe. Ze względu na wczesną porę kwitnienia i zbiorów charakteryzuje się jasnym zazwyczaj słomkowym lub jasnokremowym kolorem. Jest szczególnie polecany w łagodzeniu objawów alergii pyłkowych." data-article-image="images/mini-products/wielokwiatowy-wczesny-m-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/wielokwiatowy-wczesny-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód wielokwiatowy wczesny mały</h5>
                                     <!-- Product price-->
@@ -473,13 +533,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód wielokwiatowy wczesny" data-article-price="40" data-article-weight="1,2 kg" data-article-description="Powstaje z nektaru i pyłku pozyskiwanego z pierwszych wiosennych roślin, takich jak mniszek lekarski, rzepak czy kwitnące drzewa owocowe. Ze względu na wczesną porę kwitnienia i zbiorów charakteryzuje się jasnym zazwyczaj słomkowym lub jasnokremowym kolorem. Jest szczególnie polecany w łagodzeniu objawów alergii pyłkowych." data-article-image="images/mini-products/wielokwiatowy-wczesny-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/wielokwiatowy-wczesny-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód wielokwiatowy wczesny</h5>
                                     <!-- Product price-->
@@ -496,13 +555,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nektarowo-spadziowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Pierwszą wyczuwalną różnicą pomiędzy miodem nektarowo-spadziowym a najczęściej występującymi rodzajami w kuchni jest nieco mniejsza intensywność smaku i aromatu. W zapachu da się wyczuć nutę leśną i żywiczną. Przoduje on w czołówce najlepszych składów wśród miodów." data-article-image="images/mini-products/spadziowy-m-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/spadziowy-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód nektarowo-spadziowy mały</h5>
                                     <!-- Product price-->
@@ -519,13 +577,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nektarowo-spadziowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Pierwszą wyczuwalną różnicą pomiędzy miodem nektarowo-spadziowym a najczęściej występującymi rodzajami w kuchni jest nieco mniejsza intensywność smaku i aromatu. W zapachu da się wyczuć nutę leśną i żywiczną. Przoduje on w czołówce najlepszych składów wśród miodów." data-article-image="images/mini-products/spadziowy-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/spadziowy-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód nektarowo-spadziowy</h5>
                                     <!-- Product price-->
@@ -542,13 +599,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód kremowany mały" data-article-price="25" data-article-weight="450 g" data-article-description="Znany także jako miód kremowy, to specyficzna forma miodu, która została poddana procesowi kremowania. Polega on na powolnym rozcieraniu kryształków podczas krystalizacji, co ma na celu powstrzymanie naturalnego twardnienia miodu. Dzięki temu prawidłowo skremowany produkt na stałe zyskuje konsystencję przypominającą masło." data-article-image="images/mini-products/kremowany-m-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/kremowany-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód kremowany mały</h5>
                                     <!-- Product price-->
@@ -565,13 +621,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód kremowany" data-article-price="45" data-article-weight="1,2 kg" data-article-description="Znany także jako miód kremowy, to specyficzna forma miodu, która została poddana procesowi kremowania. Polega on na powolnym rozcieraniu kryształków podczas krystalizacji, co ma na celu powstrzymanie naturalnego twardnienia miodu. Dzięki temu prawidłowo skremowany produkt na stałe zyskuje konsystencję przypominającą masło." data-article-image="images/mini-products/kremowany-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/kremowany-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód kremowany</h5>
                                     <!-- Product price-->
@@ -588,13 +643,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Pyłek pszczeli mały" data-article-price="20" data-article-weight="200 g" data-article-description="Pełnowartościowy skład pyłku pszczelego sprawia, że wiele osób uważa go za naturalny suplement diety. Zawiera dużo białek oraz aminokwasów, jest także doskonałym źródłem witamin i minerałów, szczególnie witaminy A, E oraz D. Z tego względu pyłek pszczeli jest szczególnie polecany osobom z osłabioną odpornością. Ma korzystny wpływ na skład krwi i wspiera detoksykację wątroby." data-article-image="images/mini-products/pylek-m-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/pylek-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Pyłek pszczeli mały</h5>
                                     <!-- Product price-->
@@ -612,13 +666,13 @@
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Pyłek pszczeli" data-article-price="50" data-article-weight="550 g" data-article-description="Pełnowartościowy skład pyłku pszczelego sprawia, że wiele osób uważa go za naturalny suplement diety. Zawiera dużo białek oraz aminokwasów, jest także doskonałym źródłem witamin i minerałów, szczególnie witaminy A, E oraz D. Z tego względu pyłek pszczeli jest szczególnie polecany osobom z osłabioną odpornością. Ma korzystny wpływ na skład krwi i wspiera detoksykację wątroby." data-article-image="images/mini-products/pylek-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <div class="badge bg-danger text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Promocja</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/pylek-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Pyłek pszczeli</h5>
                                     <!-- Product price-->
@@ -683,13 +737,13 @@
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Pierzga pszczela" data-article-price="60" data-article-weight="200 g" data-article-description="Zawiera mnóstwo ważnych składników odżywczych, dzięki czemu staje się idealnym produktem uzupełniającym codzienną zbilansowaną dietę. Pomoże w problemach z apetytem, z pewnością sprawdzi się u osób aktywnych fizycznie, a także wpłynie pozytywnie na aspekt włosów, skóry i paznokci." data-article-image="images/mini-products/pierzga-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <div class="badge text-white position-absolute bg-success" style="top: 0.5rem; left: 0.5rem;">Bestseller</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/pierzga-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Pierzga pszczela</h5>
                                     <!-- Product price-->
@@ -706,13 +760,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Pierzga pszczela w miodzie" data-article-price="70" data-article-weight="400 g" data-article-description="To naturalne źródło witamin, minerałów, białka i enzymów. Wzmacnia organizm, wspiera odporność i ułatwia regenerację po wysiłku fizycznym. Może pomóc przy spadku apetytu, a dzięki bogactwu składników odżywczych wpływa korzystnie na kondycję włosów, skóry i paznokci. Słodycz i aromat miodu gryczanego doskonale łączą się z lekko kwaskowym smakiem pierzgi, tworząc zdrową i smaczną przekąskę." data-article-image="images/mini-products/pierzgawmiodzie-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/pierzgawmiodzie-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Pierzga pszczela w miodzie</h5>
                                     <!-- Product price-->
@@ -775,13 +828,12 @@
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Propolis" data-article-price="20" data-article-weight="30 g" data-article-description="Służy pszczołom do dezynfekcji i uszczelniania ula. Od wieków znany jest jako antyseptyczny środek, który działa zarówno w czasie leczenia, jak również profilaktycznie. Można go stosować i wewnętrznie, i zewnętrznie. Wykazuje działanie przeciwbakteryjne, przeciwwirusowe, przeciwgrzybiczne i przeciwpierwotniakowe." data-article-image="images/mini-products/propolis-min.webp">
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>              
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/propolis-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
+                                    <div class="season-label">Sezon 2026</div>
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Kit pszczeli (Propolis)</h5>
                                     <!-- Product price-->
@@ -1034,6 +1086,7 @@
                     <h3 class="text-center" id="articlePrice"></h3>
                     <p class="text-center" id="articleWeight"></p>
                     <p id="articleDescription"></p>
+                    <p id="articleIngredients" class="mb-0" style="display: none;"></p>
                 </div>
                 <div class="modal-footer">
                     <div class="d-flex justify-content-between align-items-center w-100">

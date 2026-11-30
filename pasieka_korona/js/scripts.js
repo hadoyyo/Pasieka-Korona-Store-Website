@@ -48,20 +48,40 @@ document.addEventListener("DOMContentLoaded", function() {
   }
 });
 
+function populateArticleModal(button) {
+  var name = button.getAttribute('data-article-name');
+  var price = button.getAttribute('data-article-price');
+  var weight = button.getAttribute('data-article-weight');
+  var description = button.getAttribute('data-article-description');
+  var ingredients = button.getAttribute('data-article-ingredients');
+  var imageSrc = button.getAttribute('data-article-image');
+
+  document.getElementById('articleName').textContent = name;
+  document.getElementById('articlePrice').textContent = price + " zł";
+  document.getElementById('articleWeight').textContent = weight;
+  document.getElementById('articleDescription').textContent = description;
+
+  var ingredientsEl = document.getElementById('articleIngredients');
+  if (ingredientsEl) {
+    if (ingredients) {
+      ingredientsEl.replaceChildren();
+      var label = document.createElement('strong');
+      label.textContent = 'Skład: ';
+      ingredientsEl.appendChild(label);
+      ingredientsEl.appendChild(document.createTextNode(ingredients));
+      ingredientsEl.style.display = 'block';
+    } else {
+      ingredientsEl.textContent = '';
+      ingredientsEl.style.display = 'none';
+    }
+  }
+
+  document.getElementById('articleImage').setAttribute('src', imageSrc);
+}
+
 document.querySelectorAll('[data-custom-toggle="modal"]').forEach(function(button) {
   button.addEventListener('click', function() {
-    var name = this.getAttribute('data-article-name');
-    var price = this.getAttribute('data-article-price');
-    var weight = this.getAttribute('data-article-weight');
-    var description = this.getAttribute('data-article-description');
-    var imageSrc = this.getAttribute('data-article-image');
-
-    document.getElementById('articleName').textContent = name;
-    document.getElementById('articlePrice').textContent = price + " zł";
-    document.getElementById('articleWeight').textContent = weight;
-    document.getElementById('articleDescription').textContent = description;
-    document.getElementById('articleImage').setAttribute('src', imageSrc);
-
+    populateArticleModal(this);
     myModal.show();
   });
 });
@@ -157,17 +177,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.querySelectorAll('[data-bs-toggle="modal"]').forEach(button => {
       button.addEventListener('click', () => {
-          const productName = button.getAttribute('data-article-name');
-          const productPrice = button.getAttribute('data-article-price');
-          const productWeight = button.getAttribute('data-article-weight');
-          const productDescription = button.getAttribute('data-article-description');
-          const productImage = button.getAttribute('data-article-image');
-
-          document.getElementById('articleName').innerText = productName;
-          document.getElementById('articlePrice').innerText = `${productPrice} zł`;
-          document.getElementById('articleWeight').innerText = productWeight;
-          document.getElementById('articleDescription').innerText = productDescription;
-          document.getElementById('articleImage').src = productImage;
+          populateArticleModal(button);
       });
   });
 });
