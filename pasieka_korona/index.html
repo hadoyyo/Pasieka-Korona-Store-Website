@@ -14,15 +14,12 @@
         
         <link rel="preload" as="image" href="/css/images_css/zdj1.webp"/>
         <link rel="preload" as="image" href="/css/images_css/zdj2.webp"/>
-        <link rel="preload" as="image" href="/css/images_css/zdj3.webp"/>
-        <link rel="preload" as="image" href="/css/images_css/zdj4.webp"/>
-        <link rel="preload" as="image" href="/css/images_css/zdj5.webp"/>
         
         <!-- icon-->
         <link rel="shortcut icon" href="images/mini-logo.png">
         <!-- Bootstrap icons-->
         <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.5.0/font/bootstrap-icons.css" rel="stylesheet" >
-
+        <!-- Core theme CSS (includes Bootstrap)-->
         <link href="css/styles.css" rel="stylesheet">
         <link href="css/fonts.css" rel="stylesheet">
         <link href="css/hero-carousel.css?v=6" rel="stylesheet">
@@ -32,7 +29,7 @@
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow">
             <div class="container px-4 px-lg-5">
-                <a class="navbar-brand" href="index.html">
+                <a class="navbar-brand" href="/">
                     <img src="images/logo.png" alt="Logo" width="120">
                 </a>
                 
@@ -41,7 +38,7 @@
 
                     <!-- Koszyk -->
                     <form class="d-flex">
-                        <button class="btn btn-outline-dark" type="button" onclick="location.href='cart.html'">
+                        <button class="btn btn-outline-dark" type="button" onclick="location.href='/cart'">
                             <i class="bi-cart-fill me-1"></i>
                             <span class="badge bg-dark text-white ms-1 rounded-pill" id="cartCount"></span>
                         </button> 
@@ -54,11 +51,11 @@
                 
                 <div class="collapse navbar-collapse order-3 order-lg-2" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
-                        <li class="nav-item fw-bold"><a class="nav-link active" aria-current="page" href="index.html">Strona główna</a></li>
-                        <li class="nav-item"><a class="nav-link" href="shop.html">Sklep</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">O nas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="gallery.html">Galeria</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
+                        <li class="nav-item fw-bold"><a class="nav-link active" aria-current="page" href="/">Strona główna</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/shop">Sklep</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about">O nas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/gallery">Galeria</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/contact">Kontakt</a></li>
                     </ul>
                 </div>
             </div>
@@ -73,7 +70,7 @@
               <div class="hero-carousel__caption">
                 <h1 class="hero-carousel__title">Miód z najczystszych<br>regionów Polski</h1>
                 <p class="hero-carousel__subtitle">Zapraszamy do zapoznania się z ofertą produktów pszczelich z naszej pasieki</p>
-                <a href="shop.html" class="hero-carousel__cta">Sprawdź ofertę <i class="bi bi-arrow-right"></i></a>
+                <a href="/shop" class="hero-carousel__cta">Sprawdź ofertę <i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
             <div class="hero-carousel__slide" data-index="1">
@@ -114,11 +111,13 @@
               <div class="hero-carousel__caption">
                 <h2 class="hero-carousel__title">Zamów miód<br>z dostawą do domu</h2>
                 <p class="hero-carousel__subtitle">Kliknij i sprawdź naszą pełną ofertę produktów pszczelich</p>
-                <a href="shop.html" class="hero-carousel__cta">Sprawdź ofertę <i class="bi bi-arrow-right"></i></a>
+                <a href="/shop" class="hero-carousel__cta">Sprawdź ofertę <i class="bi bi-arrow-right"></i></a>
               </div>
             </div>
           </div>
 
+
+          <!-- Dot indicators with progress -->
           <div class="hero-carousel__dots" id="heroCarouselDots">
             <button class="hero-carousel__dot hero-carousel__dot--active" data-slide="0" aria-label="Slajd 1">
               <span class="hero-carousel__dot-progress"></span>
@@ -308,7 +307,7 @@
               <button type="button" class="btn-close me-0" data-bs-dismiss="toast" aria-label="Close"></button>
             </div>
             <div class="container-na-baner-toast">
-                <button onclick="window.location.href='shop.html'" style="border: none; background: none; padding: 0; margin: 0; width: 100%; height: 100%; cursor: pointer;">
+                <button onclick="window.location.href='/shop'" style="border: none; background: none; padding: 0; margin: 0; width: 100%; height: 100%; cursor: pointer;">
                 <img src="images/baner.webp" alt="Baner Pasieki" class="baner-zdjecie-toast">
                 </button>
             </div>
@@ -392,6 +391,26 @@
         <script src="js/scripts.js"></script>
         <script>
           const entries = [
+          {
+              date: '19.09.2026',
+              title: 'Miód z jesiennej nawłoci jest już dostępny! &#127810;',
+              content: 'Złocisty, o niepowtarzalnym słodko-kwaskowatym smaku i potężnej dawce mocy na jesienne przeziębienia. Tym słodkim akcentem zamykamy tegoroczny sezon miodobraniowy. To był intensywny i bardzo pracowity czas dla naszych pszczół, ale zebrany nektar wynagradza wszystko.',
+              images: [
+                  'images/photos/gall38.webp',
+                  'images/photos/gall39.webp',
+                  'images/photos/gall40.webp'
+              ]
+          },
+          {
+              date: '09.07.2026',
+              title: 'Miód faceliowy &#128156;',
+              content: 'Zapraszamy po nowość w naszej ofercie - świeży miód faceliowy! Charakteryzuje się delikatnym, kwiatowym smakiem i subtelnym aromatem. Idealny do codziennego spożycia, jako dodatek do herbaty, deserów czy potraw.',
+              images: [
+                  'images/photos/gall37.webp',
+                  'images/photos/gall36.webp',
+                  'images/photos/gall35.webp'
+              ]
+          },
           {
               date: '18.05.2026',
               title: 'Sezon 2026 &#128029;',
