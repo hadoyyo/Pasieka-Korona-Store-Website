@@ -5,7 +5,8 @@
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
         <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Pasieka Korona</title>
+        <meta name="robots" content="noindex, nofollow">
+        <title>Pasieka Korona | Koszyk</title>
         <!-- icon-->
         <link rel="shortcut icon" href="images/mini-logo.png">
         <!-- Bootstrap icons-->
@@ -20,7 +21,7 @@
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light">
                     <div class="container px-4 px-lg-5">
-                        <a class="navbar-brand" href="index.html">
+                        <a class="navbar-brand" href="/">
                             <img src="images/logo.png" alt="Logo" width="120">
                         </a>
                         
@@ -35,11 +36,11 @@
                         
                         <div class="collapse navbar-collapse order-3 order-lg-2" id="navbarSupportedContent">
                             <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
-                                <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Strona główna</a></li>
-                                <li class="nav-item"><a class="nav-link" href="shop.html">Sklep</a></li>
-                                <li class="nav-item"><a class="nav-link" href="about.html">O nas</a></li>
-                                <li class="nav-item"><a class="nav-link" href="gallery.html">Galeria</a></li>
-                                <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
+                                <li class="nav-item"><a class="nav-link" aria-current="page" href="/">Strona główna</a></li>
+                                <li class="nav-item"><a class="nav-link" href="/shop">Sklep</a></li>
+                                <li class="nav-item"><a class="nav-link" href="/about">O nas</a></li>
+                                <li class="nav-item"><a class="nav-link" href="/gallery">Galeria</a></li>
+                                <li class="nav-item"><a class="nav-link" href="/contact">Kontakt</a></li>
                             </ul>
                         </div>
                     </div>
@@ -57,7 +58,7 @@
                     <h3>Koszyk jest pusty!</h3>
                     <br>
                     <div class="text-center mt-3">
-                        <input type="button" value="Przejdź do sklepu" class="btn btn-outline-dark" onclick="location.href='shop.html'">
+                        <input type="button" value="Przejdź do sklepu" class="btn btn-outline-dark" onclick="location.href='/shop'">
                     </div>
                 </div>
                 <div id="cartTableContainer">
@@ -79,7 +80,7 @@
                 <div class="free-honey-box">
                     <div class="d-flex justify-content-between mb-1">
                         <span style="text-wrap: nowrap; padding-right: 10px;"><strong>Darmowy miód kremowany</strong></span>
-                        <span id="freeHoneyText">Brakuje 150 zł</span>
+                        <span id="freeHoneyText">Brakuje 250 zł</span>
                     </div>
 
                     <div class="progress" style="height: 20px;">
@@ -88,7 +89,7 @@
                             role="progressbar"
                             style="width: 0%"
                             aria-valuemin="0"
-                            aria-valuemax="150">
+                            aria-valuemax="250">
                         </div>
                     </div>
                 </div>
@@ -96,7 +97,7 @@
                     <h3>Suma całkowita: <span id="totalPrice">0</span></h3>
                 </div>
                 <div class="d-flex justify-content-end">
-                    <button class="btn btn-outline-dark" onclick="location.href='form.html'" type="button" onclick="location.href='cart.html'">
+                    <button class="btn btn-outline-dark" onclick="location.href='/form'" type="button">
                         <i class="bi-box-arrow-in-right me-1"></i>
                         Przejdź do kasy
                     </button>

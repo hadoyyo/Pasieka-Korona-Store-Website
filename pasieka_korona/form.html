@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <meta name="description" content="" />
     <meta name="author" content="" />
-    <title>Pasieka Korona</title>
+    <meta name="robots" content="noindex, nofollow">
+    <title>Pasieka Korona | Formularz zamówienia</title>
     <!-- icon-->
     <link rel="shortcut icon" href="images/mini-logo.png">
     <!-- Bootstrap icons-->
@@ -18,7 +19,7 @@
 <!-- Navigation-->
 <nav class="navbar navbar-expand-lg navbar-light">
             <div class="container px-4 px-lg-5">
-                <a class="navbar-brand" href="index.html">
+                <a class="navbar-brand" href="/">
                     <img src="images/logo.png" alt="Logo" width="120">
                 </a>
                 
@@ -27,7 +28,7 @@
 
                     <!-- Koszyk -->
                     <form class="d-flex">
-                        <button class="btn btn-outline-dark" type="button" onclick="location.href='cart.html'">
+                        <button class="btn btn-outline-dark" type="button" onclick="location.href='/cart'">
                             <i class="bi-cart-fill me-1"></i>
                             <span  class="badge bg-dark text-white ms-1 rounded-pill" id="cartCount"></span>
                         </button> 
@@ -40,11 +41,11 @@
                 
                 <div class="collapse navbar-collapse order-3 order-lg-2" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
-                        <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Strona główna</a></li>
-                        <li class="nav-item"><a class="nav-link" href="shop.html">Sklep</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">O nas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="gallery.html">Galeria</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="page" href="/">Strona główna</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/shop">Sklep</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about">O nas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/gallery">Galeria</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/contact">Kontakt</a></li>
                     </ul>
                 </div>
             </div>
@@ -75,11 +76,11 @@
           <input type="text" class="form-control" id="ulica" name="ulica" placeholder="" aria-label="Ulica" disabled>
         </div>
         <div class="col">
-          <label for="numerBudynku" class="form-label"><b>Nr. budynku*</b></label>
+          <label for="numerBudynku" class="form-label"><b>Nr budynku*</b></label>
           <input type="text" class="form-control" id="numerBudynku" name="numerBudynku" placeholder="" aria-label="Numer budynku" disabled>
         </div>
         <div class="col">
-          <label for="numerLokalu" class="form-label"><b>Nr. lokalu</b></label>
+          <label for="numerLokalu" class="form-label"><b>Nr lokalu</b></label>
           <input type="text" class="form-control" id="numerLokalu" name="numerLokalu" placeholder="" aria-label="Numer lokalu" disabled>
         </div>
       </div>
@@ -131,30 +132,77 @@
         <div class="col">
           <label class="form-label"><b>Metoda dostawy*</b></label>
           <div>
-            <div>
-            <input type="radio" id="Odbiór osobisty" name="dostawa" value="0" checked>
-            <span style="font-size: 17px;"><i class="bi bi-person-fill"></i></span>
-            <label for="odbiorOsobisty" name="Odbiór osobisty">Odbiór osobisty**</label> - 0 zł
+            <div class="mb-2">
+              <input type="radio" id="Odbiór osobisty" name="dostawa" value="0" checked>
+              <span style="font-size: 17px;"><i class="bi bi-person-fill"></i></span>
+              <label for="Odbiór osobisty" name="Odbiór osobisty">Odbiór osobisty**</label> - 0 zł
             </div>
             <div>
-            <input type="radio" id="Poczta Polska" name="dostawa" value="14.99">
-            <img src="images/icons/Poczta_Polska.png" width="35">
-            <label for="pocztaPolska" name="Poczta Polska">Poczta Polska</label> - 15.99 zł
-            </div>
-            <div>
-            <input type="radio" id="Inpost" name="dostawa" value="18.99">
-            <img src="images/icons/inpost-logo.png" width="34">
-            <label for="inpost" name="Inpost">Inpost</label> - 18.99 zł
-            </div>
-            <div>
-              <input type="radio" id="DPD" name="dostawa" value="18.99">
+              <input type="radio" id="DPD" name="dostawa" value="0">
               <img src="images/icons/DPD.png" width="34">
-              <label for="dpd" name="DPD">DPD</label> - 18.99 zł
+              <label for="DPD" name="DPD">DPD</label> - <span id="dpdPriceLabel">0</span> zł
+              <i class="bi bi-info-circle text-muted ms-1" data-bs-toggle="tooltip" data-bs-placement="top" title="Koszt dostawy zależy od łącznej wagi produktów w koszyku: do 1kg - 14zł, do 5kg - 18zł, do 15kg - 25zł, do 30kg - 30zł, do 40kg - 60zł, powyżej 40kg - 90zł." style="cursor: pointer;"></i>
             </div>
-            <div>
-              <input type="radio" id="DHL" name="dostawa" value="18.99">
-              <img src="images/icons/dhl_logo.png" width="34">
-              <label for="dhl" name="DHL">DHL</label> - 18.99 zł 
+            <div class="mt-2" id="inpostRadioContainer">
+              <input type="radio" id="Paczkomat InPost" name="dostawa" value="0">
+              <img src="images/icons/inpost-logo.png" width="34">
+              <label for="Paczkomat InPost" name="Paczkomat InPost">Paczkomat InPost</label> - <span id="inpostPriceLabel">0</span> zł
+              <i class="bi bi-info-circle text-muted ms-1" id="inpostTooltipIcon" data-bs-toggle="tooltip" data-bs-placement="top" title="Koszt dostawy: do 5kg - 18zł, do 20kg - 20zł." style="cursor: pointer;"></i>
+            </div>
+            <div id="paczkomatFields" style="max-height:0; overflow:hidden; pointer-events:none; transition: max-height 0.4s ease, opacity 0.4s ease; opacity:0; padding: 0 4px; margin: 0 -4px;">
+              <div class="mt-2 p-3 border rounded bg-light">
+                <div class="text-center mb-3">
+                  <div class="d-inline-flex align-items-center justify-content-center py-2 ps-3 text-center" style="background-color: #ffe066; border-radius: 50rem; font-size: 0.88rem; line-height: 1.35; color: #212529; max-width: 100%; padding-right: 1.75rem;">
+                    <i class="bi bi-geo-alt-fill text-dark fs-5 me-2 flex-shrink-0"></i>
+                    <div>
+                      <span>Nie znasz kodu/adresu swojego Paczkomatu?</span>
+                      <span class="d-block d-xl-inline ms-xl-1">
+                        <a href="https://inpost.pl/znajdz-paczkomat" target="_blank" rel="noopener noreferrer" class="fw-bold text-dark text-decoration-underline">Sprawdź na mapie InPost <i class="bi bi-box-arrow-up-right small"></i></a>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <label class="form-label mb-2"><b>Sposób wskazania Paczkomatu:*</b></label>
+                <div class="d-flex gap-3 mb-3">
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paczkomatTyp" id="paczkomatTypKod" value="kod" checked onchange="togglePaczkomatSubfields()">
+                    <label class="form-check-label" for="paczkomatTypKod">Kod Paczkomatu</label>
+                  </div>
+                  <div class="form-check">
+                    <input class="form-check-input" type="radio" name="paczkomatTyp" id="paczkomatTypAdres" value="adres" onchange="togglePaczkomatSubfields()">
+                    <label class="form-check-label" for="paczkomatTypAdres">Adres Paczkomatu</label>
+                  </div>
+                </div>
+
+                <div id="paczkomatKodContainer">
+                  <label for="paczkomatNumer" class="form-label"><b>Kod Paczkomatu*</b></label>
+                  <input type="text" class="form-control" id="paczkomatNumer" name="paczkomatNumer" placeholder="np. WAW123M" aria-label="Numer paczkomatu" disabled>
+                </div>
+
+                <div id="paczkomatAdresContainer" style="display: none;">
+                  <div class="row g-2 mb-2">
+                    <div class="col-7">
+                      <label for="paczkomatUlica" class="form-label"><b>Ulica*</b></label>
+                      <input type="text" class="form-control" id="paczkomatUlica" name="paczkomatUlica" placeholder="" aria-label="Ulica Paczkomatu" disabled>
+                    </div>
+                    <div class="col-5">
+                      <label for="paczkomatNrBudynku" class="form-label"><b>Nr budynku*</b></label>
+                      <input type="text" class="form-control" id="paczkomatNrBudynku" name="paczkomatNrBudynku" placeholder="" aria-label="Numer budynku Paczkomatu" disabled>
+                    </div>
+                  </div>
+                  <div class="row g-2">
+                    <div class="col-7">
+                      <label for="paczkomatMiejscowosc" class="form-label"><b>Miejscowość*</b></label>
+                      <input type="text" class="form-control" id="paczkomatMiejscowosc" name="paczkomatMiejscowosc" placeholder="" aria-label="Miejscowość Paczkomatu" disabled>
+                    </div>
+                    <div class="col-5">
+                      <label for="paczkomatKodPocztowy" class="form-label"><b>Kod pocztowy*</b></label>
+                      <input type="text" class="form-control" id="paczkomatKodPocztowy" name="paczkomatKodPocztowy" placeholder="" aria-label="Kod pocztowy Paczkomatu" disabled>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
         </div>
       </div>
@@ -182,6 +230,7 @@
       <span id="telefonError" class="error FormError"></span>
       <span id="emailError" class="error FormError"></span>
       <span id="dostawaError" class="error FormError"></span>
+      <span id="paczkomatNumerError" class="error FormError"></span>
       <span id="zgodaError" class="error FormError"></span>
       <span id="regulaminError" class="error FormError"></span>
       <div class="text-center mt-3">
@@ -255,15 +304,145 @@
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
-        <script src="js/scripts.js"></script>
+        <script src="js/scripts.js?v=2"></script>
         <script>
+          function parseWeightToKg(weightStr) {
+            if (!weightStr) return 0;
+            weightStr = weightStr.trim().toLowerCase();
+            var parts = weightStr.split(/\s+/);
+            var value = parseFloat(parts[0].replace(',', '.'));
+            if (isNaN(value)) return 0;
+            var unit = parts[1] || 'g';
+            if (unit === 'g') return value / 1000;
+            if (unit === 'kg') return value;
+            return 0;
+          }
+
+          function getDPDShippingCost(totalWeightKg) {
+            if (totalWeightKg <= 1) return 14;
+            if (totalWeightKg <= 5) return 18;
+            if (totalWeightKg <= 15) return 25;
+            if (totalWeightKg <= 30) return 30;
+            if (totalWeightKg <= 40) return 60;
+            return 90;
+          }
+
+          function calculateDPDShipping() {
+            var cart = JSON.parse(localStorage.getItem('cart')) || [];
+            var totalWeightKg = 0;
+            cart.forEach(function(product) {
+              totalWeightKg += parseWeightToKg(product.weight) * product.quantity;
+            });
+            var shippingCost = getDPDShippingCost(totalWeightKg);
+            var dpdRadio = document.getElementById('DPD');
+            if (dpdRadio) dpdRadio.value = shippingCost.toFixed(2);
+            var priceLabel = document.getElementById('dpdPriceLabel');
+            if (priceLabel) priceLabel.textContent = shippingCost.toFixed(2);
+          }
+
+          function getInPostShippingCost(totalWeightKg) {
+            if (totalWeightKg <= 5) return 18;
+            if (totalWeightKg <= 20) return 20;
+            return null;
+          }
+
+          function calculateInPostShipping() {
+            var cart = JSON.parse(localStorage.getItem('cart')) || [];
+            var totalWeightKg = 0;
+            cart.forEach(function(product) {
+              totalWeightKg += parseWeightToKg(product.weight) * product.quantity;
+            });
+            var inpostRadio = document.getElementById('Paczkomat InPost');
+            var priceLabel = document.getElementById('inpostPriceLabel');
+            var inpostContainer = document.getElementById('inpostRadioContainer');
+            var inpostTooltipIcon = document.getElementById('inpostTooltipIcon');
+
+            var tooltipText = "";
+
+            if (totalWeightKg > 20) {
+              if (inpostRadio) {
+                inpostRadio.disabled = true;
+                if (inpostRadio.checked) {
+                  var dpdRadio = document.getElementById('DPD');
+                  if (dpdRadio) dpdRadio.checked = true;
+                  toggleAddressFields();
+                }
+              }
+              if (priceLabel) priceLabel.textContent = '–';
+              if (inpostContainer) inpostContainer.classList.add('opacity-75');
+
+              tooltipText = "Paczkomat InPost niedostępny - waga produktów w koszyku przekracza 20 kg.";
+            } else {
+              var shippingCost = getInPostShippingCost(totalWeightKg);
+              if (inpostRadio) {
+                inpostRadio.disabled = false;
+                inpostRadio.value = shippingCost.toFixed(2);
+              }
+              if (priceLabel) priceLabel.textContent = shippingCost.toFixed(2);
+              if (inpostContainer) inpostContainer.classList.remove('opacity-75');
+
+              tooltipText = "Koszt dostawy: do 5kg - 18zł, do 20kg - 20zł. Maksymalna waga paczki to 20kg.";
+            }
+
+            if (inpostTooltipIcon) {
+              inpostTooltipIcon.setAttribute('title', tooltipText);
+              inpostTooltipIcon.setAttribute('data-bs-original-title', tooltipText);
+              var existingTooltip = bootstrap.Tooltip.getInstance(inpostTooltipIcon);
+              if (existingTooltip) {
+                existingTooltip.setContent({ '.tooltip-inner': tooltipText });
+              }
+            }
+          }
+
+          function togglePaczkomatSubfields() {
+            const isKod = document.getElementById('paczkomatTypKod').checked;
+            const kodContainer = document.getElementById('paczkomatKodContainer');
+            const adresContainer = document.getElementById('paczkomatAdresContainer');
+            const paczkomatFields = document.getElementById('paczkomatFields');
+
+            const kodInput = document.getElementById('paczkomatNumer');
+            const ulicaInput = document.getElementById('paczkomatUlica');
+            const nrBudynkuInput = document.getElementById('paczkomatNrBudynku');
+            const miejscowoscInput = document.getElementById('paczkomatMiejscowosc');
+            const kodPocztowyInput = document.getElementById('paczkomatKodPocztowy');
+
+            const deliveryInPost = document.getElementById('Paczkomat InPost').checked;
+
+            if (isKod) {
+              kodContainer.style.display = 'block';
+              adresContainer.style.display = 'none';
+              if (deliveryInPost) {
+                kodInput.disabled = false;
+                ulicaInput.disabled = true;
+                nrBudynkuInput.disabled = true;
+                miejscowoscInput.disabled = true;
+                kodPocztowyInput.disabled = true;
+              }
+            } else {
+              kodContainer.style.display = 'none';
+              adresContainer.style.display = 'block';
+              if (deliveryInPost) {
+                kodInput.disabled = true;
+                ulicaInput.disabled = false;
+                nrBudynkuInput.disabled = false;
+                miejscowoscInput.disabled = false;
+                kodPocztowyInput.disabled = false;
+              }
+            }
+
+            if (deliveryInPost) {
+              paczkomatFields.style.maxHeight = paczkomatFields.scrollHeight + 300 + 'px';
+            }
+          }
+
           function toggleAddressFields() {
             const selected = document.querySelector('input[name="dostawa"]:checked');
             const addressFields = document.getElementById('addressFields');
             const inputs = addressFields.querySelectorAll('input, select');
             const isPickup = selected && selected.id === 'Odbiór osobisty';
+            const isInPost = selected && selected.id === 'Paczkomat InPost';
 
-            if (isPickup) {
+            if (isPickup || isInPost) {
               addressFields.style.maxHeight = '0';
               addressFields.style.opacity = '0';
               addressFields.style.pointerEvents = 'none';
@@ -273,6 +452,23 @@
               addressFields.style.opacity = '1';
               addressFields.style.pointerEvents = 'auto';
               inputs.forEach(el => el.disabled = false);
+            }
+
+            const paczkomatFields = document.getElementById('paczkomatFields');
+            if (isInPost) {
+              paczkomatFields.style.maxHeight = paczkomatFields.scrollHeight + 300 + 'px';
+              paczkomatFields.style.opacity = '1';
+              paczkomatFields.style.pointerEvents = 'auto';
+              togglePaczkomatSubfields();
+            } else {
+              paczkomatFields.style.maxHeight = '0';
+              paczkomatFields.style.opacity = '0';
+              paczkomatFields.style.pointerEvents = 'none';
+              document.getElementById('paczkomatNumer').disabled = true;
+              document.getElementById('paczkomatUlica').disabled = true;
+              document.getElementById('paczkomatNrBudynku').disabled = true;
+              document.getElementById('paczkomatMiejscowosc').disabled = true;
+              document.getElementById('paczkomatKodPocztowy').disabled = true;
             }
           }
 
@@ -287,8 +483,21 @@
             
             const selectedRadio = document.querySelector('input[name="dostawa"]:checked');
             const isPickup = selectedRadio && selectedRadio.id === 'Odbiór osobisty';
+            const isInPost = selectedRadio && selectedRadio.id === 'Paczkomat InPost';
             
-            if (!isPickup) {
+            if (isInPost) {
+              if (userData.paczkomatTyp === 'adres') {
+                document.getElementById('paczkomatTypAdres').checked = true;
+                document.getElementById('paczkomatUlica').value = userData.paczkomatUlica || "";
+                document.getElementById('paczkomatNrBudynku').value = userData.paczkomatNrBudynku || "";
+                document.getElementById('paczkomatMiejscowosc').value = userData.paczkomatMiejscowosc || "";
+                document.getElementById('paczkomatKodPocztowy').value = userData.paczkomatKodPocztowy || "";
+              } else {
+                document.getElementById('paczkomatTypKod').checked = true;
+                document.getElementById('paczkomatNumer').value = userData.paczkomatNumer || "";
+              }
+              togglePaczkomatSubfields();
+            } else if (!isPickup) {
               document.getElementById("ulica").value = userData.ulica || "";
               document.getElementById("numerBudynku").value = userData.numerBudynku || "";
               document.getElementById("numerLokalu").value = userData.numerLokalu || "";
@@ -303,7 +512,14 @@
           });
 
           document.addEventListener("DOMContentLoaded", function() {
+            calculateDPDShipping();
+            calculateInPostShipping();
             toggleAddressFields();
+
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+              return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
             
             if(localStorage.getItem("person")) {
               const userData = JSON.parse(localStorage.getItem("person"));
@@ -311,13 +527,12 @@
               
               if (savedDostawca) {
                 const radioToSelect = document.getElementById(savedDostawca);
-                if (radioToSelect) {
+                if (radioToSelect && !radioToSelect.disabled) {
                   radioToSelect.checked = true;
                 }
               }
               
               toggleAddressFields();
-              
               loadAddressFieldsFromStorage();
             }
           });
