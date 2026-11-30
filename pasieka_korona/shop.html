@@ -3,9 +3,10 @@
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="description" content="" />
         <meta name="author" content="" />
-        <title>Pasieka Korona</title>
+        <title>Pasieka Korona | Sklep – Naturalne miody i produkty pszczele</title>
+        <meta name="description" content="Naturalne produkty prosto od pszczelarza. Oferujemy miody tradycyjne, kremowane, pyłek pszczeli, pierzgę oraz propolis. Szybka wysyłka - Sprawdź ofertę!" />
+        <link rel="canonical" href="https://pasiekakorona.pl/shop" />
         <!-- icon-->
         <link rel="shortcut icon" href="images/mini-logo.png">
         <!-- Bootstrap icons-->
@@ -14,6 +15,7 @@
         <link href="css/styles.css" rel="stylesheet" />
         <link href="css/fonts.css" rel="stylesheet">
         <link href="css/subpages.css" rel="stylesheet">
+        <link href="css/candles.css" rel="stylesheet">
 
         <style>
             .card {
@@ -112,13 +114,40 @@
                 font-size: 1.5rem;
                 margin-top: 3px;
             }
+            
+            #accordionShopFAQ {
+                background-color: transparent;
+                border-radius: 0.375rem;
+            }
+
+            #accordionShopFAQ .accordion-button {
+                font-weight: 500;
+                color: #212529;
+            }
+
+            #accordionShopFAQ .accordion-button:not(.collapsed) {
+                color: #212529;
+                background-color: #fef7e0;
+                box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.125);
+            }
+
+            #accordionShopFAQ .accordion-button:focus {
+                border-color: #ffc107;
+                box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+                color: #212529;
+            }
+
+            #accordionShopFAQ .accordion-button:not(.collapsed)::after {
+                background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%23212529'%3e%3cpath fill-rule='evenodd' d='M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z'/%3e%3c/svg%3e");
+            }
+
         </style>
     </head>
     <body>
         <!-- Navigation-->
         <nav class="navbar navbar-expand-lg navbar-light bg-white fixed-top shadow">
             <div class="container px-4 px-lg-5">
-                <a class="navbar-brand" href="index.html">
+                <a class="navbar-brand" href="/">
                     <img src="images/logo.png" alt="Logo" width="120">
                 </a>
                 
@@ -126,7 +155,7 @@
 
                     <!-- Koszyk -->
                     <form class="d-flex">
-                        <button class="btn btn-outline-dark" type="button" onclick="location.href='cart.html'">
+                        <button class="btn btn-outline-dark" type="button" onclick="location.href='/cart'">
                             <i class="bi-cart-fill me-1"></i>
                             <span  class="badge bg-dark text-white ms-1 rounded-pill" id="cartCount"></span>
                         </button> 
@@ -139,11 +168,11 @@
                 
                 <div class="collapse navbar-collapse order-3 order-lg-2" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
-                        <li class="nav-item"><a class="nav-link" aria-current="page" href="index.html">Strona główna</a></li>
-                        <li class="nav-item fw-bolder"><a class="nav-link active" href="shop.html">Sklep</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">O nas</a></li>
-                        <li class="nav-item"><a class="nav-link" href="gallery.html">Galeria</a></li>
-                        <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
+                        <li class="nav-item"><a class="nav-link" aria-current="page" href="/">Strona główna</a></li>
+                        <li class="nav-item fw-bolder"><a class="nav-link active" href="/shop">Sklep</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/about">O nas</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/gallery">Galeria</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/contact">Kontakt</a></li>
                     </ul>
                 </div>
             </div>
@@ -184,20 +213,21 @@
                     <p class="mb-5">Spróbuj zmienić frazę wyszukiwania</p>
                 </div>
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center" id="productsContainer">
-                                        <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód wielokwiatowy mały" data-article-price="20" data-article-weight="450 g" data-article-description="Miody wielokwiatowe posiadają wyrazisty, kwiatowy smak. Tworzone są z pyłku kwiatowego pozyskiwanego z wielu rodzajów kwiatów. Jego kolor może różnić się w zależności pory kwitnięcia i zbiorów. Jest źródłem energii dla mięśnia sercowego w chorobach serca i naczyń, a także pozytywnie działa na naszą odporność." data-article-image="images/mini-products/wielokwiatowy-m-min.webp">
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód leśny mały" data-article-price="25" data-article-weight="450 g" data-article-description="Wyjątkowy miód leśny pozyskiwany z nektaru kwiatów kruszyny, dzikiej maliny oraz akacji o zbalansowanym, niezwykle łagodnym smaku. W zapachu da się wyczuć charakterystyczną nutę leśną. Skutecznie wzmacnia odporność, korzystnie wpływa na układ pokarmowy, a dzięki obecności nektaru malinowego szczególnie polecany jest w walce z przeziębieniami oraz jako ratunek w stanach silnego przemęczenia." data-article-image="images/mini-products/lesny-m-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
                             <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <div class="badge bg-primary text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Nowość!</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/wielokwiatowy-m-min.webp" alt="..." />
+                            <img class="card-img-top" src="images/mini-products/lesny-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód wielokwiatowy mały</h5>
+                                    <h5 class="fw-bolder">Miód leśny mały</h5>
                                     <!-- Product price-->
-                                    20 zł
+                                    25 zł
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -208,19 +238,112 @@
                         </button>
                     </div>
                     <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód wielokwiatowy" data-article-price="40" data-article-weight="1,2 kg" data-article-description="Miody wielokwiatowe posiadają wyrazisty, kwiatowy smak. Tworzone są z pyłku kwiatowego pozyskiwanego z wielu rodzajów kwiatów. Jego kolor może różnić się w zależności pory kwitnięcia i zbiorów. Jest źródłem energii dla mięśnia sercowego w chorobach serca i naczyń, a także pozytywnie działa na naszą odporność." data-article-image="images/mini-products/wielokwiatowy-min.webp">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód leśny" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Wyjątkowy miód leśny pozyskiwany z nektaru kwiatów kruszyny, dzikiej maliny oraz akacji o zbalansowanym, niezwykle łagodnym smaku. W zapachu da się wyczuć charakterystyczną nutę leśną. Skutecznie wzmacnia odporność, korzystnie wpływa na układ pokarmowy, a dzięki obecności nektaru malinowego szczególnie polecany jest w walce z przeziębieniami oraz jako ratunek w stanach silnego przemęczenia." data-article-image="images/mini-products/lesny-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
                             <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <div class="badge bg-primary text-white position-absolute" style="top: 0.5rem; left: 0.5rem">Nowość!</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/wielokwiatowy-min.webp" alt="..." />
+                            <img class="card-img-top" src="images/mini-products/lesny-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód wielokwiatowy</h5>
+                                    <h5 class="fw-bolder">Miód leśny</h5>
                                     <!-- Product price-->
-                                    40 zł
+                                    50 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód gryczany mały" data-article-price="25" data-article-weight="450 g" data-article-description="Charakterystyczny smak i zapach sprawiają, że jest to miód, który cieszy się ogromną popularnością. Z uwagi na swoje właściwości, jest chętnie wybierany przez osoby, które pragną naturalnie wzmocnić swoją odporność." data-article-image="images/mini-products/gryczany-m-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/gryczany-m-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód gryczany mały</h5>
+                                    <!-- Product price-->
+                                    25 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód gryczany" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Charakterystyczny smak i zapach sprawiają, że jest to miód, który cieszy się ogromną popularnością. Z uwagi na swoje właściwości, jest chętnie wybierany przez osoby, które pragną naturalnie wzmocnić swoją odporność." data-article-image="images/mini-products/gryczany-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/gryczany-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód gryczany</h5>
+                                    <!-- Product price-->
+                                    50 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nawłociowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Miód nawłociowy wykazuje silne działanie antybiotyczne, dzięki czemu wspiera odporność organizmu przez cały rok. Pomaga w walce z przeziębieniem i grypą, łagodząc dolegliwości takie jak kaszel czy chrypka. Często sięga się po niego zwłaszcza jesienią i zimą, kiedy wzrasta ryzyko infekcji." data-article-image="images/mini-products/nawlociowy-m-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/nawlociowy-m-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód nawłociowy mały</h5>
+                                    <!-- Product price-->
+                                    25 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nawłociowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Miód nawłociowy wykazuje silne działanie antybiotyczne, dzięki czemu wspiera odporność organizmu przez cały rok. Pomaga w walce z przeziębieniem i grypą, łagodząc dolegliwości takie jak kaszel czy chrypka. Często sięga się po niego zwłaszcza jesienią i zimą, kiedy wzrasta ryzyko infekcji." data-article-image="images/mini-products/nawlociowy-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/nawlociowy-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód nawłociowy</h5>
+                                    <!-- Product price-->
+                                    50 zł
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -278,8 +401,146 @@
                         </div>
                         </button>
                     </div>
-                                        <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód kremowany mały" data-article-price="20" data-article-weight="450 g" data-article-description="Znany także jako miód kremowy, to specyficzna forma miodu, która została poddana procesowi kremowania. Proces ten polega na powolnym rozcieraniu kryształków miodu podczas jego krystalizacji. Prawidłowo skremowany miód ma konsystencję przypominającą masło, a w jego strukturze nie są wyczuwalne kryształki." data-article-image="images/mini-products/kremowany-m-min.webp">
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód lipowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Miód z nektaru kwiatu lipy o charakterystycznym piekącym smaku oraz silnym aromacie kwiatu lipy. Szczególnie polecany w czasie przeziębień oraz chorób górnych dróg oddechowych." data-article-image="images/mini-products/lipowy-p-m-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/lipowy-p-m-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód lipowy mały</h5>
+                                    <!-- Product price-->
+                                    25 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód lipowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Miód z nektaru kwiatu lipy o charakterystycznym piekącym smaku oraz silnym aromacie kwiatu lipy. Szczególnie polecany w czasie przeziębień oraz chorób górnych dróg oddechowych." data-article-image="images/mini-products/lipowy-p-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/lipowy-p-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód lipowy</h5>
+                                    <!-- Product price-->
+                                    50 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód wielokwiatowy wczesny mały" data-article-price="20" data-article-weight="450 g" data-article-description="Powstaje z nektaru i pyłku pozyskiwanego z pierwszych wiosennych roślin, takich jak mniszek lekarski, rzepak czy kwitnące drzewa owocowe. Ze względu na wczesną porę kwitnienia i zbiorów charakteryzuje się jasnym zazwyczaj słomkowym lub jasnokremowym kolorem. Jest szczególnie polecany w łagodzeniu objawów alergii pyłkowych." data-article-image="images/mini-products/wielokwiatowy-wczesny-m-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/wielokwiatowy-wczesny-m-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód wielokwiatowy wczesny mały</h5>
+                                    <!-- Product price-->
+                                    20 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód wielokwiatowy wczesny" data-article-price="40" data-article-weight="1,2 kg" data-article-description="Powstaje z nektaru i pyłku pozyskiwanego z pierwszych wiosennych roślin, takich jak mniszek lekarski, rzepak czy kwitnące drzewa owocowe. Ze względu na wczesną porę kwitnienia i zbiorów charakteryzuje się jasnym zazwyczaj słomkowym lub jasnokremowym kolorem. Jest szczególnie polecany w łagodzeniu objawów alergii pyłkowych." data-article-image="images/mini-products/wielokwiatowy-wczesny-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/wielokwiatowy-wczesny-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód wielokwiatowy wczesny</h5>
+                                    <!-- Product price-->
+                                    40 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nektarowo-spadziowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Pierwszą wyczuwalną różnicą pomiędzy miodem nektarowo-spadziowym a najczęściej występującymi rodzajami w kuchni jest nieco mniejsza intensywność smaku i aromatu. W zapachu da się wyczuć nutę leśną i żywiczną. Przoduje on w czołówce najlepszych składów wśród miodów." data-article-image="images/mini-products/spadziowy-m-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/spadziowy-m-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód nektarowo-spadziowy mały</h5>
+                                    <!-- Product price-->
+                                    25 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nektarowo-spadziowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Pierwszą wyczuwalną różnicą pomiędzy miodem nektarowo-spadziowym a najczęściej występującymi rodzajami w kuchni jest nieco mniejsza intensywność smaku i aromatu. W zapachu da się wyczuć nutę leśną i żywiczną. Przoduje on w czołówce najlepszych składów wśród miodów." data-article-image="images/mini-products/spadziowy-min.webp">
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
+                            <!-- Product image-->
+                            <img class="card-img-top" src="images/mini-products/spadziowy-min.webp" alt="..." />
+                            <!-- Product details-->
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <!-- Product name-->
+                                    <h5 class="fw-bolder">Miód nektarowo-spadziowy</h5>
+                                    <!-- Product price-->
+                                    50 zł
+                                </div>
+                            </div>
+                            <!-- Product actions-->
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód kremowany mały" data-article-price="25" data-article-weight="450 g" data-article-description="Znany także jako miód kremowy, to specyficzna forma miodu, która została poddana procesowi kremowania. Polega on na powolnym rozcieraniu kryształków podczas krystalizacji, co ma na celu powstrzymanie naturalnego twardnienia miodu. Dzięki temu prawidłowo skremowany produkt na stałe zyskuje konsystencję przypominającą masło." data-article-image="images/mini-products/kremowany-m-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
                             <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
@@ -291,7 +552,7 @@
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód kremowany mały</h5>
                                     <!-- Product price-->
-                                    20 zł
+                                    25 zł
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -302,7 +563,7 @@
                     </button>
                     </div>
                     <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód kremowany" data-article-price="40" data-article-weight="1,2 kg" data-article-description="Znany także jako miód kremowy, to specyficzna forma miodu, która została poddana procesowi kremowania. Proces ten polega na powolnym rozcieraniu kryształków miodu podczas jego krystalizacji. Prawidłowo skremowany miód ma konsystencję przypominającą masło, a w jego strukturze nie są wyczuwalne kryształki." data-article-image="images/mini-products/kremowany-min.webp">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód kremowany" data-article-price="45" data-article-weight="1,2 kg" data-article-description="Znany także jako miód kremowy, to specyficzna forma miodu, która została poddana procesowi kremowania. Polega on na powolnym rozcieraniu kryształków podczas krystalizacji, co ma na celu powstrzymanie naturalnego twardnienia miodu. Dzięki temu prawidłowo skremowany produkt na stałe zyskuje konsystencję przypominającą masło." data-article-image="images/mini-products/kremowany-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
                             <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
@@ -314,7 +575,7 @@
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Miód kremowany</h5>
                                     <!-- Product price-->
-                                    40 zł
+                                    45 zł
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -373,17 +634,19 @@
                         </button>
                     </div>
                     <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód lipowy mały" data-article-price="20" data-article-weight="450 g" data-article-description="Miód z nektaru kwiatu lipy o charakterystycznym piekącym smaku oraz silnym aromacie kwiatu lipy. Szczególnie polecany w czasie przeziębień oraz chorób górnych dróg oddechowych." data-article-image="images/mini-products/lipowy-m-min.webp">
+                        <button disabled class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód wielokwiatowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Miody wielokwiatowe posiadają wyrazisty, kwiatowy smak. Tworzone są z pyłku kwiatowego pozyskiwanego z wielu rodzajów kwiatów. Jego kolor może różnić się w zależności pory kwitnięcia i zbiorów. Jest źródłem energii dla mięśnia sercowego w chorobach serca i naczyń, a także pozytywnie działa na naszą odporność." data-article-image="images/mini-products/wielokwiatowy-m-min.webp">
                         <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Wyprzedany</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/lipowy-m-min.webp" alt="..." />
+                            <img class="card-img-top" src="images/mini-products/wielokwiatowy-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód lipowy mały</h5>
+                                    <h5 class="fw-bolder">Miód wielokwiatowy mały</h5>
                                     <!-- Product price-->
-                                    20 zł
+                                    25 zł
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -394,19 +657,19 @@
                         </button>
                     </div>
                     <div class="col mb-5 product-card">
-                        <button disabled class="btn border-0" data-bs-toggle="modal" data-bs-target="#myModal" data-article-name="Miód lipowy" data-article-price="40" data-article-weight="1,2 kg" data-article-description="Miód z nektaru kwiatu lipy o charakterystycznym piekącym smaku oraz silnym aromacie kwiatu lipy. Szczególnie polecany w czasie przeziębień oraz chorób górnych dróg oddechowych." data-article-image="images/mini-products/lipowy-min.webp">
+                        <button disabled class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód wielokwiatowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Miody wielokwiatowe posiadają wyrazisty, kwiatowy smak. Tworzone są z pyłku kwiatowego pozyskiwanego z wielu rodzajów kwiatów. Jego kolor może różnić się w zależności pory kwitnięcia i zbiorów. Jest źródłem energii dla mięśnia sercowego w chorobach serca i naczyń, a także pozytywnie działa na naszą odporność." data-article-image="images/mini-products/wielokwiatowy-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
                             <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Wyprzedany</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/lipowy-min.webp" alt="..." />
+                            <img class="card-img-top" src="images/mini-products/wielokwiatowy-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód lipowy</h5>
+                                    <h5 class="fw-bolder">Miód wielokwiatowy</h5>
                                     <!-- Product price-->
-                                    40 zł
+                                    50 zł
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -441,7 +704,7 @@
                         </button>
                     </div>
                     <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Pierzga pszczela w miodzie" data-article-price="65" data-article-weight="400 g" data-article-description="To naturalne źródło witamin, minerałów, białka i enzymów. Wzmacnia organizm, wspiera odporność i ułatwia regenerację po wysiłku fizycznym. Może pomóc przy spadku apetytu, a dzięki bogactwu składników odżywczych wpływa korzystnie na kondycję włosów, skóry i paznokci. Słodycz i aromat miodu gryczanego doskonale łączą się z lekko kwaskowym smakiem pierzgi, tworząc zdrową i smaczną przekąskę." data-article-image="images/mini-products/pierzgawmiodzie-min.webp">
+                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Pierzga pszczela w miodzie" data-article-price="70" data-article-weight="400 g" data-article-description="To naturalne źródło witamin, minerałów, białka i enzymów. Wzmacnia organizm, wspiera odporność i ułatwia regenerację po wysiłku fizycznym. Może pomóc przy spadku apetytu, a dzięki bogactwu składników odżywczych wpływa korzystnie na kondycję włosów, skóry i paznokci. Słodycz i aromat miodu gryczanego doskonale łączą się z lekko kwaskowym smakiem pierzgi, tworząc zdrową i smaczną przekąskę." data-article-image="images/mini-products/pierzgawmiodzie-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
                             <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>
@@ -453,7 +716,7 @@
                                     <!-- Product name-->
                                     <h5 class="fw-bolder">Pierzga pszczela w miodzie</h5>
                                     <!-- Product price-->
-                                    65 zł
+                                    70 zł
                                 </div>
                             </div>
                             <!-- Product actions-->
@@ -464,17 +727,17 @@
                         </button>
                     </div>
                     <div class="col mb-5 product-card">
-                        <button disabled class="btn border-0" data-bs-toggle="modal" data-bs-target="" data-article-name="Miód gryczany mały" data-article-price="25" data-article-weight="450 g" data-article-description="Charakterystyczny smak i zapach sprawiają, że jest to miód, który cieszy się ogromną popularnością. Z uwagi na swoje właściwości, jest chętnie wybierany przez osoby, które pragną naturalnie wzmocnić swoją odporność." data-article-image="images/mini-products/gryczany-m-min.webp">
+                        <button disabled class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód faceliowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Szlachetny miód pozyskiwany z błękitnych kwiatów facelii o delikatnym, kwiatowym smaku oraz przyjemnym zapachu. Ze względu na swoje cenne właściwości jest doskonałym wsparciem dla układu krążenia. Skutecznie wzmacnia odporność, pomaga w walce z przeziębieniami, a po ciężkim dniu ułatwia relaks i zasypianie." data-article-image="images/mini-products/faceliowy-m-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
                             <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Wyprzedany</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/gryczany-m-min.webp" alt="..." />
+                            <img class="card-img-top" src="images/mini-products/faceliowy-m-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód gryczany mały</h5>
+                                    <h5 class="fw-bolder">Miód faceliowy mały</h5>
                                     <!-- Product price-->
                                     25 zł
                                 </div>
@@ -487,59 +750,17 @@
                         </button>
                     </div>
                     <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód gryczany" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Charakterystyczny smak i zapach sprawiają, że jest to miód, który cieszy się ogromną popularnością. Z uwagi na swoje właściwości, jest chętnie wybierany przez osoby, które pragną naturalnie wzmocnić swoją odporność." data-article-image="images/mini-products/gryczany-min.webp">
-                        <div class="card h-100">
-                            <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/gryczany-min.webp" alt="..." />
-                            <!-- Product details-->
-                            <div class="card-body p-4">
-                                <div class="text-center">
-                                    <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód gryczany</h5>
-                                    <!-- Product price-->
-                                    50 zł
-                                </div>
-                            </div>
-                            <!-- Product actions-->
-                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
-                            </div>
-                        </div>
-                        </button>
-                    </div>
-                    <div class="col mb-5 product-card">
-                        <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nawłociowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Miód nawłociowy wykazuje silne działanie antybiotyczne, dzięki czemu wspiera odporność organizmu przez cały rok. Pomaga w walce z przeziębieniem i grypą, łagodząc dolegliwości takie jak kaszel czy chrypka. Często sięga się po niego zwłaszcza jesienią i zimą, kiedy wzrasta ryzyko infekcji." data-article-image="images/mini-products/nawlociowy-m-min.webp">
-                        <div class="card h-100">
-                            <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/nawlociowy-m-min.webp" alt="..." />
-                            <!-- Product details-->
-                            <div class="card-body p-4">
-                                <div class="text-center">
-                                    <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód nawłociowy mały</h5>
-                                    <!-- Product price-->
-                                    25 zł
-                                </div>
-                            </div>
-                            <!-- Product actions-->
-                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
-                            </div>
-                        </div>
-                        </button>
-                    </div>
-                    <div class="col mb-5 product-card">
-                        <button disabled class="btn border-0" data-bs-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nawłociowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Miód nawłociowy wykazuje silne działanie antybiotyczne, dzięki czemu wspiera odporność organizmu przez cały rok. Pomaga w walce z przeziębieniem i grypą, łagodząc dolegliwości takie jak kaszel czy chrypka. Często sięga się po niego zwłaszcza jesienią i zimą, kiedy wzrasta ryzyko infekcji." data-article-image="images/mini-products/nawlociowy-min.webp">
+                        <button disabled class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Miód faceliowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Szlachetny miód pozyskiwany z błękitnych kwiatów facelii o delikatnym, kwiatowym smaku oraz przyjemnym zapachu. Ze względu na swoje cenne właściwości jest doskonałym wsparciem dla układu krążenia. Skutecznie wzmacnia odporność, pomaga w walce z przeziębieniami, a po ciężkim dniu ułatwia relaks i zasypianie." data-article-image="images/mini-products/faceliowy-min.webp">
                         <div class="card h-100">
                             <!-- Sale badge-->
                             <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Wyprzedany</div>
                             <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/nawlociowy-min.webp" alt="..." />
+                            <img class="card-img-top" src="images/mini-products/faceliowy-min.webp" alt="..." />
                             <!-- Product details-->
                             <div class="card-body p-4">
                                 <div class="text-center">
                                     <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód nawłociowy</h5>
+                                    <h5 class="fw-bolder">Miód faceliowy</h5>
                                     <!-- Product price-->
                                     50 zł
                                 </div>
@@ -553,7 +774,9 @@
                     </div>
                     <div class="col mb-5 product-card">
                         <button class="btn border-0 w-100 p-0 text-start" data-custom-toggle="modal" data-bs-target="#myModal" data-article-name="Propolis" data-article-price="20" data-article-weight="30 g" data-article-description="Służy pszczołom do dezynfekcji i uszczelniania ula. Od wieków znany jest jako antyseptyczny środek, który działa zarówno w czasie leczenia, jak również profilaktycznie. Można go stosować i wewnętrznie, i zewnętrznie. Wykazuje działanie przeciwbakteryjne, przeciwwirusowe, przeciwgrzybiczne i przeciwpierwotniakowe." data-article-image="images/mini-products/propolis-min.webp">
-                        <div class="card h-100">                
+                        <div class="card h-100">
+                            <!-- Sale badge-->
+                            <div class="badge bg-warning text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Sezon 2026</div>              
                             <!-- Product image-->
                             <img class="card-img-top" src="images/mini-products/propolis-min.webp" alt="..." />
                             <!-- Product details-->
@@ -572,71 +795,107 @@
                         </div>
                         </button>
                     </div>
+                    <!-- Candle: xs -->
                     <div class="col mb-5 product-card">
-                        <button disabled class="btn border-0" data-bs-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nektarowo-spadziowy mały" data-article-price="25" data-article-weight="450 g" data-article-description="Pierwszą wyczuwalną różnicą pomiędzy miodem nektarowo-spadziowym a najczęściej występującymi rodzajami w kuchni jest nieco mniejsza intensywność smaku i aromatu. W zapachu da się wyczuć nutę leśną i żywiczną. Przoduje on w czołówce najlepszych składów wśród miodów." data-article-image="images/mini-products/spadziowy-m-min.webp">
+                        <button class="btn border-0 w-100 p-0 text-start" data-candle-toggle="modal" data-candle-target="#candleModal" data-candle-category="Świeczki z wosku pszczelego (XS)" data-candle-price="5" data-candle-variants='[
+                            {"id":"xs-1","name":"Podgrzewacz","dims":"średnica: 3,5 cm; wysokość: 1,5 cm","img":"images/mini-products/candles/swieczka-xs-1.webp"},
+                            {"id":"xs-2","name":"Św. Józef","dims":"wysokość: 9 cm","img":"images/mini-products/candles/swieczka-xs-2.webp"}
+                        ]'>
                         <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Wyprzedany</div>
-                            <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/spadziowy-m-min.webp" alt="..." />
-                            <!-- Product details-->
+                            <img class="card-img-top candle-rotating-img" src="images/mini-products/candles/swieczka-xs-1.webp" alt="Świeczki XS" />
                             <div class="card-body p-4">
                                 <div class="text-center">
-                                    <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód nektarowo-spadziowy mały</h5>
-                                    <!-- Product price-->
+                                    <h5 class="fw-bolder">Świeczki z wosku pszczelego (XS)</h5>
+                                    5 zł
+                                </div>
+                            </div>
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto">Wybierz wariant</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <!-- Candle: s -->
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-candle-toggle="modal" data-candle-target="#candleModal" data-candle-category="Świeczki z wosku pszczelego (S)" data-candle-price="10" data-candle-variants='[
+                            {"id":"s-1","name":"Ul","dims":"wysokość: 4,5 cm","img":"images/mini-products/candles/swieczka-s-1.webp"},
+                            {"id":"s-2","name":"Mały walec ze wzorem","dims":"wysokość: 6,5 cm; średnica: 3 cm","img":"images/mini-products/candles/swieczka-s-2.webp"},
+                            {"id":"s-3","name":"Mała szyszka","dims":"wysokość: 7 cm","img":"images/mini-products/candles/swieczka-s-3.webp"},
+                            {"id":"s-4","name":"Ostrosłup","dims":"wysokość: 7 cm; długość krawędzi podstawy: 4,5 cm","img":"images/mini-products/candles/swieczka-s-4.webp"},
+                            {"id":"s-5","name":"Niedźwiadek","dims":"wysokość: 6 cm","img":"images/mini-products/candles/swieczka-s-5.webp"},
+                            {"id":"s-6","name":"Świeca lichtarzowa","dims":"wysokość: 22 cm","img":"images/mini-products/candles/swieczka-s-6.webp"}
+                        ]'>
+                        <div class="card h-100">
+                            <img class="card-img-top candle-rotating-img" src="images/mini-products/candles/swieczka-s-1.webp" alt="Świeczki S" />
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <h5 class="fw-bolder">Świeczki z wosku pszczelego (S)</h5>
+                                    10 zł
+                                </div>
+                            </div>
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto">Wybierz wariant</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <!-- Candle: m -->
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-candle-toggle="modal" data-candle-target="#candleModal" data-candle-category="Świeczki z wosku pszczelego (M)" data-candle-price="15" data-candle-variants='[
+                            {"id":"m-1","name":"Średni walec","dims":"wysokość: 6,5 cm; średnica: 3,5 cm","img":"images/mini-products/candles/swieczka-m-1.webp"},
+                            {"id":"m-2","name":"Duża szyszka","dims":"wysokość: 7,5 cm","img":"images/mini-products/candles/swieczka-m-2.webp"},
+                            {"id":"m-3","name":"Średni walec ze wzorem","dims":"wysokość: 9,5 cm; średnica: 3,5 cm","img":"images/mini-products/candles/swieczka-m-3.webp"}
+                        ]'>
+                        <div class="card h-100">
+                            <img class="card-img-top candle-rotating-img" src="images/mini-products/candles/swieczka-m-1.webp" alt="Świeczki M" />
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <h5 class="fw-bolder">Świeczki z wosku pszczelego (M)</h5>
+                                    15 zł
+                                </div>
+                            </div>
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto">Wybierz wariant</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <!-- Candle: l -->
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-candle-toggle="modal" data-candle-target="#candleModal" data-candle-category="Świeczki z wosku pszczelego (L)" data-candle-price="20" data-candle-variants='[
+                            {"id":"l-1","name":"Choinka","dims":"wysokość: 10 cm","img":"images/mini-products/candles/swieczka-l-1.webp"},
+                            {"id":"l-2","name":"Jajko","dims":"wysokość: 7 cm","img":"images/mini-products/candles/swieczka-l-2.webp"}
+                        ]'>
+                        <div class="card h-100">
+                            <img class="card-img-top candle-rotating-img" src="images/mini-products/candles/swieczka-l-1.webp" alt="Świeczki L" />
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <h5 class="fw-bolder">Świeczki z wosku pszczelego (L)</h5>
+                                    20 zł
+                                </div>
+                            </div>
+                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto">Wybierz wariant</div></div>
+                            </div>
+                        </div>
+                        </button>
+                    </div>
+                    <!-- Candle: xl -->
+                    <div class="col mb-5 product-card">
+                        <button class="btn border-0 w-100 p-0 text-start" data-candle-toggle="modal" data-candle-target="#candleModal" data-candle-category="Świeczki z wosku pszczelego (XL)" data-candle-price="25" data-candle-variants='[
+                            {"id":"xl-1","name":"Stożek","dims":"wysokość: 14 cm; średnica podstawy: 5,5 cm","img":"images/mini-products/candles/swieczka-xl-1.webp"},
+                            {"id":"xl-2","name":"Duży walec","dims":"wysokość: 13,5 cm; średnica: 3,5 cm","img":"images/mini-products/candles/swieczka-xl-2.webp"}
+                        ]'>
+                        <div class="card h-100">
+                            <img class="card-img-top candle-rotating-img" src="images/mini-products/candles/swieczka-xl-1.webp" alt="Świeczki XL" />
+                            <div class="card-body p-4">
+                                <div class="text-center">
+                                    <h5 class="fw-bolder">Świeczki z wosku pszczelego (XL)</h5>
                                     25 zł
                                 </div>
                             </div>
-                            <!-- Product actions-->
                             <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
-                            </div>
-                        </div>
-                        </button>
-                    </div>
-                    <div class="col mb-5 product-card">
-                        <button disabled class="btn border-0" data-bs-toggle="modal" data-bs-target="#myModal" data-article-name="Miód nektarowo-spadziowy" data-article-price="50" data-article-weight="1,2 kg" data-article-description="Pierwszą wyczuwalną różnicą pomiędzy miodem nektarowo-spadziowym a najczęściej występującymi rodzajami w kuchni jest nieco mniejsza intensywność smaku i aromatu. W zapachu da się wyczuć nutę leśną i żywiczną. Przoduje on w czołówce najlepszych składów wśród miodów." data-article-image="images/mini-products/spadziowy-min.webp">
-                        <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Wyprzedany</div>
-                            <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/spadziowy-min.webp" alt="..." />
-                            <!-- Product details-->
-                            <div class="card-body p-4">
-                                <div class="text-center">
-                                    <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód nektarowo-spadziowy</h5>
-                                    <!-- Product price-->
-                                    50 zł
-                                </div>
-                            </div>
-                            <!-- Product actions-->
-                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
-                            </div>
-                        </div>
-                        </button>
-                    </div>
-                    <div class="col mb-5 product-card">
-                        <button disabled class="btn border-0" data-bs-toggle="modal" data-bs-target="" data-article-name="Miód rzepakowy płynny" data-article-price="40" data-article-weight="1,2 kg" data-article-description="Jest miodem wiosennym, jednym z pierwszych, które pszczoły przynoszą po zimie do pasieki. Pozyskuje się go w okresie masowego kwitnienia rzepaku, co przypada na przełom kwietnia i maja. Krystalizuje się szybko, w ciągu kilku dni po odbiorze. Jest on bogaty w bor, który wykorzystywany jest do budowy tkanki kostnej oraz prawidłowego funkcjonowania śledziony i tarczycy." data-article-image="images/mini-products/rzepakowy-p-min.webp">
-                        <div class="card h-100">
-                            <!-- Sale badge-->
-                            <div class="badge bg-dark text-white position-absolute" style="top: 0.5rem; right: 0.5rem">Niedostępny</div>
-                            <!-- Product image-->
-                            <img class="card-img-top" src="images/mini-products/rzepakowy-p-min.webp" alt="..." />
-                            <!-- Product details-->
-                            <div class="card-body p-4">
-                                <div class="text-center">
-                                    <!-- Product name-->
-                                    <h5 class="fw-bolder">Miód rzepakowy płynny</h5>
-                                    <!-- Product price-->
-                                    40 zł
-                                </div>
-                            </div>
-                            <!-- Product actions-->
-                            <div class="card-footer p-4 pt-0 border-top-0 bg-transparent">
-                                <div class="text-center"><div class="btn btn-outline-dark mt-auto add-to-cart"><i class="bi-cart-fill me-1"></i>Do koszyka</div></div>
+                                <div class="text-center"><div class="btn btn-outline-dark mt-auto">Wybierz wariant</div></div>
                             </div>
                         </div>
                         </button>
@@ -646,6 +905,99 @@
             <div class="mx-auto px-4 py-3 text-center text-white" style="background-color: #EA1919;">
                 <h2 class="fw-bold mb-2">&#10024; PROMOCJA KUP 7, ZAPŁAĆ ZA 6! &#10024;</h2>
                 <p class="mb-0">Dodaj do koszyka 7 sztuk danego produktu. W koszyku automatycznie zostanie naliczona cena tylko za 6 sztuk!</p>
+            </div>
+        </section>
+        <!-- FAQ -->
+        <section class="py-5" id="faq">
+            <div class="container px-4 px-lg-5">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bolder">Najczęściej zadawane pytania (FAQ)</h2>
+                    <p class="text-muted">Dowiedz się więcej o naszych miodach, produktach pszczelich i dostawie</p>
+                </div>
+                <div class="row justify-content-center">
+                    <div class="col-lg-9 col-xl-8">
+                        <div class="accordion shadow-sm" id="accordionShopFAQ">
+                            <!-- Pytanie 1 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingOne">
+                                    <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                                        Dlaczego prawdziwy miód krystalizuje?
+                                    </button>
+                                </h3>
+                                <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionShopFAQ">
+                                    <div class="accordion-body">
+                                        <strong>Krystalizacja to całkowicie naturalny proces fizyczny</strong>, który jest najlepszym dowodem na to, że miód jest w 100% prawdziwy i niepodgrzewany. W zależności od pożytku (a co za tym idzie np. zawartości glukozy) miód krystalizuje szybciej (rzepakowy już po kilkunastu dniach) lub wolniej (np. gryczany). Skrystalizowany miód nie traci swoich właściwości zdrowotnych ani odżywczych. Można go łatwo przywrócić do płynnej formy (dekrystalizacja), wstawiając słoik do ciepłej wody o temperaturze nieprzekraczającej 40°C.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Pytanie 2 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingTwo">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                                        Czym jest miód kremowany i jak powstaje?
+                                    </button>
+                                </h3>
+                                <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionShopFAQ">
+                                    <div class="accordion-body">
+                                        Miód kremowany to w 100% naturalny miód pszczeli, który w procesie krystalizacji został poddany powolnemu, mechanicznemu mieszaniu. Proces ten rozciera tworzące się kryształki cukru, nadając miodowi stałą, aksamitną konsystencję przypominającą masło. Dzięki kremowaniu miód nie twardnieje na kamień i idealnie rozsmarowuje się na pieczywie lub naleśnikach.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Pytanie 3 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingThree">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                                        Czym różni się pierzga pszczela od pyłku pszczelego?
+                                    </button>
+                                </h3>
+                                <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionShopFAQ">
+                                    <div class="accordion-body">
+                                        Pyłek pszczeli to mikroskopijne ziarenka zbierane przez pszczoły z kwiatów i formowane w tzw. obnóża. <strong>Pierzga to pyłek zakonserwowany przez pszczoły w komórkach plastra</strong> z dodatkiem miodu i enzymów pszczelich, poddany procesowi naturalnej fermentacji mlekowej. Dzięki temu pierzga jest znacznie lepiej przyswajalna przez ludzki organizm (nawet kilkukrotnie wyższa biodostępność od pyłku) oraz bogatsza w witaminy z grupy B, K, enzymy i kwas mlekowy.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Pytanie 4 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingFour">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                        Jak prawidłowo spożywać i dawkować pyłek pszczeli?
+                                    </button>
+                                </h3>
+                                <div id="collapseFour" class="accordion-collapse collapse" aria-labelledby="headingFour" data-bs-parent="#accordionShopFAQ">
+                                    <div class="accordion-body">
+                                        Aby w pełni wykorzystać bogactwo składników odżywczych, pyłek warto zalać wieczorem niewielką ilością letniej wody (ok. 120 ml), opcjonalnie z łyżeczką miodu, wymieszać i odstawić na noc pod przykryciem. Rano wypić na czczo. Woda zmiękcza i rozbija twarde otoczki pyłku, wielokrotnie zwiększając wchłanianie witamin i minerałów. Zalecana dawka profilaktyczna to 1-2 łyżeczki dziennie dla dorosłych.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Pytanie 5 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingFive">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFive" aria-expanded="false" aria-controls="collapseFive">
+                                        W jakiej temperaturze przechowywać miód, by zachował cenne enzymy?
+                                    </button>
+                                </h3>
+                                <div id="collapseFive" class="accordion-collapse collapse" aria-labelledby="headingFive" data-bs-parent="#accordionShopFAQ">
+                                    <div class="accordion-body">
+                                        Miód należy przechowywać w suchym, ciemnym i chłodnym miejscu (najlepiej w temperaturze 8-18°C), w szczelnie zamkniętym słoiku, z dala od intensywnych zapachów. <strong>Nie należy dodawać miodu do wrzątku ani potraw o temperaturze powyżej 40°C</strong>, ponieważ wysoka temperatura niszczy cenne enzymy i inhibiny pszczele.
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Pytanie 6 -->
+                            <div class="accordion-item">
+                                <h3 class="accordion-header" id="headingSix">
+                                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseSix" aria-expanded="false" aria-controls="collapseSix">
+                                        Jak pakowane są paczki z miodem, by słoiki nie uległy stłuczeniu?
+                                    </button>
+                                </h3>
+                                <div id="collapseSix" class="accordion-collapse collapse" aria-labelledby="headingSix" data-bs-parent="#accordionShopFAQ">
+                                    <div class="accordion-body">
+                                        Każdy słoik jest zabezpieczany indywidualnie, a cała przestrzeń w paczce jest dokładnie i ściśle wypełniana, aby całkowicie uniemożliwić przemieszczanie się słoików w trakcie transportu. Dzięki temu zawartość paczki bezpiecznie dociera do klientów w nienaruszonym stanie.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
         <!-- Footer-->
@@ -709,7 +1061,40 @@
                     </div>
                 </div>
             </div>
-        </div>              
+        </div>
+        <!-- Candle Variant Modal -->
+        <div class="modal fade" id="candleModal" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="candleModalLabel" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h1 class="modal-title fs-5 fw-bolder" id="candleModalLabel"></h1>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <img src="" id="candlePreviewImg" class="candle-preview-img" alt="Podgląd świeczki" style="max-width: 100%;">
+                        <br>
+                        <br>
+                        <div class="candle-selected-info" id="candleSelectedInfo" style="display:none;">
+                            <div class="selected-name" id="candleSelectedName"></div>
+                            <div class="selected-dims" id="candleSelectedDims"></div>
+                        </div>
+                        <h6 class="fw-bold mb-2">Wybierz wariant:</h6>
+                        <div class="candle-variants-grid" id="candleVariantsGrid"></div>
+                    </div>
+                    <div class="modal-footer">
+                        <div class="d-flex justify-content-between align-items-center w-100">
+                            <button class="btn btn-outline-dark" id="candleAddToCartBtn" disabled>
+                                <i class="bi-cart-fill me-1"></i>Do koszyka
+                            </button>
+                            <div class="d-flex align-items-center">
+                                <span class="me-2 fw-bold">Ilość:</span>
+                                <input type="number" class="form-control quantity-input" id="candleQuantityInput" value="1" min="1" style="width: 64px; border: 1px solid #212529; text-align: center;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
         <!-- Bootstrap core JS-->
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <!-- Core theme JS-->
@@ -761,6 +1146,178 @@
                     searchInput.focus();
                 });
             });
+        </script>
+
+        <script>
+        // === Candle Products Logic ===
+        (function() {
+            // --- Image Rotation on Cards ---
+            const candleCards = document.querySelectorAll('[data-candle-toggle="modal"]');
+            const rotationIntervals = [];
+
+            candleCards.forEach(function(card) {
+                const variants = JSON.parse(card.getAttribute('data-candle-variants'));
+                if (variants.length <= 1) return;
+
+                // Preload all images
+                variants.forEach(function(v) {
+                    var preload = new Image();
+                    preload.src = v.img;
+                });
+
+                var imgA = card.querySelector('.candle-rotating-img');
+                var cardEl = imgA.parentElement;
+
+                // Create second image for crossfade
+                var imgB = imgA.cloneNode(false);
+                imgB.className = imgA.className + ' candle-img-overlay';
+                imgB.style.position = 'absolute';
+                imgB.style.top = '0';
+                imgB.style.left = '0';
+                imgB.style.width = '100%';
+                imgB.style.opacity = '0';
+                imgB.style.transition = 'opacity 0.8s ease, transform 0.3s ease';
+                cardEl.style.position = 'relative';
+                cardEl.insertBefore(imgB, imgA.nextSibling);
+
+                // Also set transition on imgA
+                imgA.style.transition = 'opacity 0.8s ease, transform 0.3s ease';
+
+                var currentIndex = 0;
+                var showingA = true;
+
+                var interval = setInterval(function() {
+                    currentIndex = (currentIndex + 1) % variants.length;
+                    if (showingA) {
+                        imgB.src = variants[currentIndex].img;
+                        imgB.style.opacity = '1';
+                        imgA.style.opacity = '0';
+                    } else {
+                        imgA.src = variants[currentIndex].img;
+                        imgA.style.opacity = '1';
+                        imgB.style.opacity = '0';
+                    }
+                    showingA = !showingA;
+                }, 3000);
+
+                rotationIntervals.push(interval);
+            });
+
+            // --- Candle Modal Logic ---
+            var candleModalEl = document.getElementById('candleModal');
+            var candleModal = new bootstrap.Modal(candleModalEl);
+            var selectedVariant = null;
+            var currentCandleCategory = '';
+            var currentCandlePrice = 0;
+
+            candleCards.forEach(function(card) {
+                card.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    var category = this.getAttribute('data-candle-category');
+                    var price = parseFloat(this.getAttribute('data-candle-price'));
+                    var variants = JSON.parse(this.getAttribute('data-candle-variants'));
+
+                    currentCandleCategory = category;
+                    currentCandlePrice = price;
+                    selectedVariant = variants[0];
+
+                    // Set modal title
+                    document.getElementById('candleModalLabel').textContent = category + ' - ' + price + ' zł';
+
+                    // Set preview to first variant
+                    var previewImg = document.getElementById('candlePreviewImg');
+                    previewImg.src = variants[0].img;
+
+                    // Show first variant info
+                    document.getElementById('candleSelectedName').textContent = variants[0].name;
+                    document.getElementById('candleSelectedDims').textContent = variants[0].dims;
+                    document.getElementById('candleSelectedInfo').style.display = 'block';
+
+                    // Enable add to cart
+                    document.getElementById('candleAddToCartBtn').disabled = false;
+
+                    // Reset quantity
+                    document.getElementById('candleQuantityInput').value = 1;
+
+                    // Build variant grid
+                    var grid = document.getElementById('candleVariantsGrid');
+                    grid.innerHTML = '';
+
+                    variants.forEach(function(v, index) {
+                        var btn = document.createElement('button');
+                        btn.type = 'button';
+                        btn.className = 'candle-variant-btn';
+                        if (index === 0) btn.classList.add('active');
+                        btn.setAttribute('data-variant-id', v.id);
+                        btn.innerHTML = '<img src="' + v.img + '" alt="' + v.name + '">' +
+                            '<span class="variant-name">' + v.name + '</span>';
+
+                        btn.addEventListener('click', function() {
+                            // Remove active from all
+                            grid.querySelectorAll('.candle-variant-btn').forEach(function(b) {
+                                b.classList.remove('active');
+                            });
+                            // Set active
+                            this.classList.add('active');
+                            selectedVariant = v;
+
+                            // Update preview
+                            previewImg.src = v.img;
+
+                            // Update info
+                            document.getElementById('candleSelectedName').textContent = v.name;
+                            document.getElementById('candleSelectedDims').textContent = v.dims;
+                            document.getElementById('candleSelectedInfo').style.display = 'block';
+
+                            // Enable add to cart
+                            document.getElementById('candleAddToCartBtn').disabled = false;
+                        });
+
+                        grid.appendChild(btn);
+                    });
+
+                    candleModal.show();
+                });
+            });
+
+            // --- Add to Cart ---
+            document.getElementById('candleAddToCartBtn').addEventListener('click', function() {
+                if (!selectedVariant) return;
+
+                var quantity = parseInt(document.getElementById('candleQuantityInput').value);
+                if (quantity < 1) quantity = 1;
+
+                var productName = currentCandleCategory + ' - ' + selectedVariant.name;
+                var cart = JSON.parse(localStorage.getItem('cart')) || [];
+                var existingIndex = cart.findIndex(function(p) { return p.name === productName; });
+
+                if (existingIndex > -1) {
+                    cart[existingIndex].quantity += quantity;
+                } else {
+                    cart.push({
+                        name: productName,
+                        price: currentCandlePrice,
+                        weight: "-",
+                        quantity: quantity
+                    });
+                }
+
+                localStorage.setItem('cart', JSON.stringify(cart));
+
+                candleModal.hide();
+
+                // Show confirmation
+                var addedModal = new bootstrap.Modal(document.getElementById('addedToCartModal'));
+                addedModal.show();
+
+                // Update cart count
+                var cartCountEl = document.getElementById('cartCount');
+                var totalItems = cart.reduce(function(t, p) { return t + p.quantity; }, 0);
+                cartCountEl.innerText = totalItems;
+            });
+        })();
         </script>
     </body>
 </html>

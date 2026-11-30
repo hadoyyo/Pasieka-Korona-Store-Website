@@ -1,0 +1,110 @@
+/* ========================================
+   Candle Products – Cards & Modal
+   ======================================== */
+
+/* Card image fade for rotation */
+.candle-rotating-img {
+    transition: opacity 0.8s ease, transform 0.3s ease;
+    transform-origin: center;
+}
+
+/* Ensure overlay image also gets hover zoom */
+.card:hover .candle-img-overlay,
+.card:hover .candle-rotating-img {
+    transform: scale(1.05);
+}
+
+/* ---- Candle Variant Modal ---- */
+#candleModal .modal-dialog {
+    max-width: 600px;
+}
+
+#candleModal .modal-header {
+    border-bottom: 1px solid #eee;
+}
+
+#candleModal .candle-preview-img {
+    max-width: 100%;
+    transition: opacity 0.3s ease;
+}
+
+.candle-variants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+    gap: 10px;
+    margin-bottom: 1rem;
+}
+
+.candle-variant-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 10px 6px;
+    border: 2px solid #dee2e6;
+    border-radius: 8px;
+    background: #fff;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    text-align: center;
+}
+
+.candle-variant-btn:hover {
+    border-color: #aaa;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transform: translateY(-1px);
+}
+
+.candle-variant-btn.active {
+    border-color: #212529;
+    background: #f9f6f0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+}
+
+.candle-variant-btn img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    margin-bottom: 6px;
+}
+
+.candle-variant-btn .variant-name {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #212529;
+    line-height: 1.2;
+}
+
+.candle-variant-btn .variant-dims {
+    font-size: 0.7rem;
+    color: #666;
+    margin-top: 2px;
+    line-height: 1.2;
+}
+
+.candle-selected-info {
+    text-align: center;
+    padding: 8px;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.candle-selected-info .selected-name {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.candle-selected-info .selected-dims {
+    font-size: 0.85rem;
+    color: #555;
+}
+
+@media (max-width: 576px) {
+    .candle-variants-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+        gap: 8px;
+    }
+    .candle-variant-btn img {
+        width: 55px;
+        height: 55px;
+    }
+}

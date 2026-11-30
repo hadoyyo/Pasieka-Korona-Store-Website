@@ -1,7 +1,54 @@
 var myModal = new bootstrap.Modal(document.getElementById('myModal'));
 var addedToCartModal = new bootstrap.Modal(document.getElementById('addedToCartModal'));
 
-document.querySelectorAll('[data-bs-toggle="modal"]').forEach(function(button) {
+// Fullscreen Lightbox
+function openFullscreenImage(imgSrc) {
+  let lightbox = document.getElementById('fullscreen-lightbox');
+  if (!lightbox) {
+    lightbox = document.createElement('div');
+    lightbox.id = 'fullscreen-lightbox';
+    lightbox.innerHTML = `
+      <span class="lightbox-close">&times;</span>
+      <img class="lightbox-img" src="" alt="Fullscreen image">
+    `;
+    document.body.appendChild(lightbox);
+    
+    lightbox.addEventListener('click', function(e) {
+      if (e.target !== lightbox.querySelector('.lightbox-img')) {
+        lightbox.classList.remove('active');
+        setTimeout(() => lightbox.style.display = 'none', 300);
+      }
+    });
+  }
+  
+  const img = lightbox.querySelector('.lightbox-img');
+  img.src = imgSrc;
+  lightbox.style.display = 'flex';
+  setTimeout(() => lightbox.classList.add('active'), 10);
+}
+
+// Scroll Reveal Animations for Subpages
+document.addEventListener("DOMContentLoaded", function() {
+  var reveals = document.querySelectorAll(".reveal");
+  if (reveals.length > 0) {
+    var revealObserver = new IntersectionObserver(function(entries, observer) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("active");
+        }
+      });
+    }, {
+      root: null,
+      rootMargin: "0px",
+      threshold: 0.15
+    });
+    reveals.forEach(function(reveal) {
+      revealObserver.observe(reveal);
+    });
+  }
+});
+
+document.querySelectorAll('[data-custom-toggle="modal"]').forEach(function(button) {
   button.addEventListener('click', function() {
     var name = this.getAttribute('data-article-name');
     var price = this.getAttribute('data-article-price');
@@ -31,10 +78,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.add-to-cart').forEach(button => {
       button.addEventListener('click', event => {
           event.preventDefault();
-          const card = button.closest('.card');
-          const productName = card.querySelector('.fw-bolder').innerText;
-          const productPrice = parseFloat(card.querySelector('.card-body .text-center').innerText.replace(' zł', ''));
-          const productWeight = card.querySelector('.card-body .text-center').nextElementSibling.innerText;
+          event.stopPropagation();
+          const cardBtn = button.closest('[data-custom-toggle="modal"]');
+          const productName = cardBtn.getAttribute('data-article-name');
+          const productPrice = parseFloat(cardBtn.getAttribute('data-article-price'));
+          const productWeight = cardBtn.getAttribute('data-article-weight');
           const quantity = 1;
           addToCart(productName, productPrice, productWeight, quantity);
       });
@@ -127,7 +175,7 @@ document.addEventListener('DOMContentLoaded', () => {
 document.addEventListener('DOMContentLoaded', () => {
 
   function updateFreeHoneyProgress(total) {
-    const threshold = 150;
+    const threshold = 250;
     const progressBar = document.getElementById("freeHoneyProgress");
     const text = document.getElementById("freeHoneyText");
 
@@ -469,9 +517,14 @@ function validateForm() {
     var regulaminError = document.getElementById("regulaminError");
   
     var isValid = true;
-
-    var isPickup = dostawaInput && dostawaInput.id === 'Odbiór osobisty';
   
+    var isPickup = dostawaInput && dostawaInput.id === 'Odbiór osobisty';
+    var isInPost = dostawaInput && dostawaInput.id === 'Paczkomat InPost';
+
+    var paczkomatNumerInput = document.getElementById("paczkomatNumer");
+    var paczkomatNumerValue = paczkomatNumerInput ? paczkomatNumerInput.value.trim() : "";
+    var paczkomatNumerError = document.getElementById("paczkomatNumerError");
+
     if (!/^[A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]{1,}$/u.test(imieValue)) {
       imieError.textContent = "Imię musi zaczynać się z wielkiej litery i mieć minimum 2 znaki.";
       isValid = false;
@@ -485,48 +538,48 @@ function validateForm() {
     } else {
       nazwiskoError.textContent = "";
     }
-  
-    if (!isPickup) {
-        if (!/^[A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+(?: [A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+)*$/u.test(ulicaValue)) {
-          ulicaError.textContent = "Ulica musi zaczynać się z wielkiej litery i mieć minimum 2 znaki.";
-          isValid = false;
-        } else {
-          ulicaError.textContent = "";
-        }
-    
-        if (!/^\d+[a-zA-Z]?$/.test(numerBudynkuValue)) {
-          numerBudynkuError.textContent = "Numer budynku musi być liczbą i może zawierać literę.";
-          isValid = false;
-        } else {
-          numerBudynkuError.textContent = "";
-        }
-    
-        if (!/^[A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+(?:[\s-][A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+)*$/u.test(miejscowoscValue)) {
-          miejscowoscError.textContent = "Miejscowość musi zaczynać się z wielkiej litery i mieć minimum 2 znaki.";
-          isValid = false;
-        } else {
-          miejscowoscError.textContent = "";
-        }
-    
-        if (!/^\d{2}-\d{3}$/.test(kodPocztowyValue)) {
-          kodPocztowyError.textContent = "Kod pocztowy musi mieć format XX-XXX.";
-          isValid = false;
-        } else {
-          kodPocztowyError.textContent = "";
-        }
-    
-        if (provinceValue === "") {
-          provinceError.textContent = "Wybierz województwo.";
-          isValid = false;
-        } else {
-          provinceError.textContent = "";
-        }
-    } else {
+
+    if (!isPickup && !isInPost) {
+      if (!/^[A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+(?: [A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+)*$/u.test(ulicaValue)) {
+        ulicaError.textContent = "Ulica musi zaczynać się z wielkiej litery i mieć minimum 2 znaki.";
+        isValid = false;
+      } else {
         ulicaError.textContent = "";
+      }
+
+      if (!/^\d+[a-zA-Z]?$/.test(numerBudynkuValue)) {
+        numerBudynkuError.textContent = "Numer budynku musi być liczbą i może zawierać literę.";
+        isValid = false;
+      } else {
         numerBudynkuError.textContent = "";
+      }
+
+      if (!/^[A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+(?:[\s-][A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+)*$/u.test(miejscowoscValue)) {
+        miejscowoscError.textContent = "Miejscowość musi zaczynać się z wielkiej litery i mieć minimum 2 znaki.";
+        isValid = false;
+      } else {
         miejscowoscError.textContent = "";
+      }
+
+      if (!/^\d{2}-\d{3}$/.test(kodPocztowyValue)) {
+        kodPocztowyError.textContent = "Kod pocztowy musi mieć format XX-XXX.";
+        isValid = false;
+      } else {
         kodPocztowyError.textContent = "";
+      }
+
+      if (provinceValue === "") {
+        provinceError.textContent = "Wybierz województwo.";
+        isValid = false;
+      } else {
         provinceError.textContent = "";
+      }
+    } else {
+      ulicaError.textContent = "";
+      numerBudynkuError.textContent = "";
+      miejscowoscError.textContent = "";
+      kodPocztowyError.textContent = "";
+      provinceError.textContent = "";
     }
   
     if (!/^\d{9}$/.test(telefonValue)) {
@@ -548,6 +601,62 @@ function validateForm() {
       isValid = false;
     } else {
       dostawaError.textContent = "";
+    }
+
+    if (isInPost) {
+      var cartCheck = JSON.parse(localStorage.getItem('cart')) || [];
+      var weightCheckKg = 0;
+      cartCheck.forEach(function(item) {
+        var w = item.weight ? item.weight.trim().toLowerCase() : '0 g';
+        var parts = w.split(/\s+/);
+        var val = parseFloat(parts[0].replace(',', '.'));
+        if (isNaN(val)) val = 0;
+        var unit = parts[1] || 'g';
+        if (unit === 'g') val = val / 1000;
+        weightCheckKg += val * item.quantity;
+      });
+
+      if (weightCheckKg > 20) {
+        dostawaError.textContent = "Paczkomat InPost jest dostępny tylko dla zamówień o wadze do 20 kg. Wybierz inną metodę dostawy.";
+        isValid = false;
+      }
+    }
+
+    if (isInPost) {
+      var paczkomatTypRadio = document.querySelector('input[name="paczkomatTyp"]:checked');
+      var paczkomatTyp = paczkomatTypRadio ? paczkomatTypRadio.value : 'kod';
+
+      if (paczkomatTyp === 'kod') {
+        if (paczkomatNumerValue.length < 4) {
+          paczkomatNumerError.textContent = "Podaj prawidłowy kod Paczkomatu (min. 4 znaki).";
+          isValid = false;
+        } else {
+          paczkomatNumerError.textContent = "";
+        }
+      } else {
+        var pUlica = document.getElementById("paczkomatUlica") ? document.getElementById("paczkomatUlica").value.trim() : "";
+        var pNrBudynku = document.getElementById("paczkomatNrBudynku") ? document.getElementById("paczkomatNrBudynku").value.trim() : "";
+        var pMiejscowosc = document.getElementById("paczkomatMiejscowosc") ? document.getElementById("paczkomatMiejscowosc").value.trim() : "";
+        var pKodPocztowy = document.getElementById("paczkomatKodPocztowy") ? document.getElementById("paczkomatKodPocztowy").value.trim() : "";
+
+        if (!/^[A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+(?: [A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+)*$/u.test(pUlica)) {
+          paczkomatNumerError.textContent = "Ulica musi zaczynać się z wielkiej litery i mieć minimum 2 znaki.";
+          isValid = false;
+        } else if (!/^\d+[a-zA-Z]?$/.test(pNrBudynku)) {
+          paczkomatNumerError.textContent = "Numer budynku musi być liczbą i może zawierać literę.";
+          isValid = false;
+        } else if (!/^[A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+(?:[\s-][A-ZŻŹĆĘŚĄÓŁ][a-zżźćńółęąś]+)*$/u.test(pMiejscowosc)) {
+          paczkomatNumerError.textContent = "Miejscowość musi zaczynać się z wielkiej litery i mieć minimum 2 znaki.";
+          isValid = false;
+        } else if (!/^\d{2}-\d{3}$/.test(pKodPocztowy)) {
+          paczkomatNumerError.textContent = "Kod pocztowy musi mieć format XX-XXX.";
+          isValid = false;
+        } else {
+          paczkomatNumerError.textContent = "";
+        }
+      }
+    } else {
+      if (paczkomatNumerError) paczkomatNumerError.textContent = "";
     }
   
     if (!zgodaChecked) {
@@ -575,9 +684,54 @@ function validateForm() {
       var kodPocztowy = document.getElementById('kodPocztowy').value;
       var telefon = document.getElementById('telefon').value;
       var email = document.getElementById('email').value;
-      var deliveryMethod = document.querySelector('input[name="dostawa"]:checked');
-      var deliveryCost = deliveryMethod.value;
-      var dostawca = deliveryMethod.id;
+
+      // Calculate DPD shipping cost based on cart weight
+      var cart = JSON.parse(localStorage.getItem('cart')) || [];
+      var totalWeightKg = 0;
+      cart.forEach(function(item) {
+        var w = item.weight ? item.weight.trim().toLowerCase() : '0 g';
+        var parts = w.split(/\s+/);
+        var val = parseFloat(parts[0].replace(',', '.'));
+        if (isNaN(val)) val = 0;
+        var unit = parts[1] || 'g';
+        if (unit === 'g') val = val / 1000;
+        totalWeightKg += val * item.quantity;
+      });
+      var dostawca = dostawaInput ? dostawaInput.id : 'DPD';
+      var deliveryCost = 0;
+
+      if (dostawca === 'DPD') {
+        if (totalWeightKg <= 1) deliveryCost = 14;
+        else if (totalWeightKg <= 5) deliveryCost = 18;
+        else if (totalWeightKg <= 15) deliveryCost = 25;
+        else if (totalWeightKg <= 30) deliveryCost = 30;
+        else if (totalWeightKg <= 40) deliveryCost = 60;
+        else deliveryCost = 90;
+      } else if (dostawca === 'Paczkomat InPost') {
+        if (totalWeightKg <= 5) deliveryCost = 18;
+        else deliveryCost = 20;
+      }
+
+      var paczkomatNumer = '';
+      var paczkomatTyp = 'kod';
+      var paczkomatUlica = '';
+      var paczkomatNrBudynku = '';
+      var paczkomatMiejscowosc = '';
+      var paczkomatKodPocztowy = '';
+
+      if (dostawca === 'Paczkomat InPost') {
+        var paczkomatTypRadio = document.querySelector('input[name="paczkomatTyp"]:checked');
+        paczkomatTyp = paczkomatTypRadio ? paczkomatTypRadio.value : 'kod';
+        if (paczkomatTyp === 'kod') {
+          paczkomatNumer = document.getElementById('paczkomatNumer') ? document.getElementById('paczkomatNumer').value.trim() : '';
+        } else {
+          paczkomatUlica = document.getElementById('paczkomatUlica') ? document.getElementById('paczkomatUlica').value.trim() : '';
+          paczkomatNrBudynku = document.getElementById('paczkomatNrBudynku') ? document.getElementById('paczkomatNrBudynku').value.trim() : '';
+          paczkomatMiejscowosc = document.getElementById('paczkomatMiejscowosc') ? document.getElementById('paczkomatMiejscowosc').value.trim() : '';
+          paczkomatKodPocztowy = document.getElementById('paczkomatKodPocztowy') ? document.getElementById('paczkomatKodPocztowy').value.trim() : '';
+          paczkomatNumer = `ul. ${paczkomatUlica} ${paczkomatNrBudynku}, ${paczkomatKodPocztowy} ${paczkomatMiejscowosc}`;
+        }
+      }
 
       var person = {
           imie: imie,
@@ -590,8 +744,14 @@ function validateForm() {
           kodPocztowy: kodPocztowy,
           telefon: telefon,
           email: email,
-          deliveryCost: deliveryCost,
+          deliveryCost: deliveryCost.toFixed(2),
           dostawca: dostawca,
+          paczkomatTyp: paczkomatTyp,
+          paczkomatNumer: paczkomatNumer,
+          paczkomatUlica: paczkomatUlica,
+          paczkomatNrBudynku: paczkomatNrBudynku,
+          paczkomatMiejscowosc: paczkomatMiejscowosc,
+          paczkomatKodPocztowy: paczkomatKodPocztowy,
       };
 
       localStorage.setItem('person', JSON.stringify(person));
